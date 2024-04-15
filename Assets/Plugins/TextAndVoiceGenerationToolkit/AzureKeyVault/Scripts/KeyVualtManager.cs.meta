@@ -1,0 +1,18 @@
+fileFormatVersion: 2
+guid: 0ce013043e375254bbd65ea427431c92
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences: []
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 242355
+  packageName: AI Text & Voice Generation Toolkit
+  packageVersion: 1.4.0
+  assetPath: Assets/Plugins/TextAndVoiceGenerationToolkit/AzureKeyVault/Scripts/KeyVualtManager.cs
+  uploadId: 635882

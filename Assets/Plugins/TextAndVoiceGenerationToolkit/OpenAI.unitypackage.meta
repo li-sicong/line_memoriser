@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: a1720e07deb54154e8857d2bc5f2835a
+DefaultImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 242355
+  packageName: AI Text & Voice Generation Toolkit
+  packageVersion: 1.4.0
+  assetPath: Assets/Plugins/TextAndVoiceGenerationToolkit/OpenAI.unitypackage
+  uploadId: 635882

@@ -1,0 +1,40 @@
+fileFormatVersion: 2
+guid: 596cbbcd1065c814f89f3701c358317c
+AssetOrigin:
+  serializedVersion: 1
+  productId: 242355
+  packageName: AI Text & Voice Generation Toolkit
+  packageVersion: 1.4.0
+  assetPath: Assets/Plugins/TextAndVoiceGenerationToolkit/AzureKeyVault/Scripts/AzureKeyVault.dll
+  uploadId: 635882
+PluginImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  iconMap: {}
+  executionOrder: {}
+  defineConstraints: []
+  isPreloaded: 0
+  isOverridable: 0
+  isExplicitlyReferenced: 0
+  validateReferences: 1
+  platformData:
+  - first:
+      Any: 
+    second:
+      enabled: 1
+      settings: {}
+  - first:
+      Editor: Editor
+    second:
+      enabled: 0
+      settings:
+        DefaultValueInitialized: true
+  - first:
+      Windows Store Apps: WindowsStoreApps
+    second:
+      enabled: 0
+      settings:
+        CPU: AnyCPU
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

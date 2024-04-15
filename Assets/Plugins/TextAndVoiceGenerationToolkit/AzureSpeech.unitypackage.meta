@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: c1dbb87c45141ab48b0a1785f655e06f
+DefaultImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 242355
+  packageName: AI Text & Voice Generation Toolkit
+  packageVersion: 1.4.0
+  assetPath: Assets/Plugins/TextAndVoiceGenerationToolkit/AzureSpeech.unitypackage
+  uploadId: 635882

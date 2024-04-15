@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: abfcf4817c063bb41aa3ed39c6475f7e
+DefaultImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 242355
+  packageName: AI Text & Voice Generation Toolkit
+  packageVersion: 1.4.0
+  assetPath: Assets/Plugins/TextAndVoiceGenerationToolkit/Documentation.pdf
+  uploadId: 635882
