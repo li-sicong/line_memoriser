@@ -3,6 +3,7 @@ using UnityEngine.UI;
 
 using TheAshBot.Assets.TextAndVoiceGenerationToolkit.AzureSpeech.Core;
 using TheAshBot.Assets.TextAndVoiceGenerationToolkit.AzureSpeech.MonoBehaviours;
+using TMPro;
 
 namespace TheAshBot.Assets.TextAndVoiceGenerationToolkit.AzureSpeech.Examples
 {
@@ -10,7 +11,7 @@ namespace TheAshBot.Assets.TextAndVoiceGenerationToolkit.AzureSpeech.Examples
     {
 
 
-        [SerializeField] private Text Text;
+        [SerializeField] private TextMeshProUGUI Text;
         [SerializeField] private int microphoneIndex;
 
 

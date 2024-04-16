@@ -49,7 +49,8 @@ namespace TheAshBot.Assets.TextAndVoiceGenerationToolkit.AzureSpeech.MonoBehavio
             AzureSpeechKeysSO key = AssetDatabase.LoadAssetAtPath<AzureSpeechKeysSO>(path);
             subscriptionKey = key.subscriptionKey;
 #else
-            subscriptionKey = await GameObject.Find("AzureSpeech_Key_Vualt_Manager").GetComponent<KeyVualtManager>().keyVault.GetSecret();
+            // subscriptionKey = await GameObject.Find("AzureSpeech_Key_Vualt_Manager").GetComponent<KeyVualtManager>().keyVault.GetSecret();
+            subscriptionKey = "cd239a2251764d9e939c0aef4fb92f4c";
 #endif
 
             SpeechToText speechToText = new SpeechToText(languageOfSpeech, defaultValues.region, subscriptionKey);

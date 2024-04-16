@@ -28,6 +28,20 @@ class Scene
     public void Parse(string filePath)
     {
         _filePath = filePath;
+        // TODO: portable way of streaming text (android uses UnityWebRequest)
+        // string sJson;
+        // if (Application.platform == RuntimePlatform.Android)
+        // {
+        //     UnityWebRequest www = UnityWebRequest.Get(filePath);
+        //     www.SendWebRequest();
+        //     while (!www.isDone) ;
+        //     sJson = www.downloadHandler.text;
+        // }
+        // else
+        // {
+        //     sJson = File.ReadAllText(filePath);
+        // }
+
         using (StreamReader reader = new StreamReader(filePath))
         {
             string line;
@@ -197,8 +211,10 @@ public class ScriptReader : MonoBehaviour
 {
     [SerializeField]
     TextToSpeechManager _tts;
+    [SerializeField]
+    SpeechToTextManager _stt;
     Scene _scene;
-    string _role;
+    string _selectedRole;
     int _currLine;
     bool _startScript = false;
     static Dictionary<string,AzureSpeechEnums.ShortNames> _voices = new Dictionary<string, AzureSpeechEnums.ShortNames> 
@@ -230,7 +246,7 @@ public class ScriptReader : MonoBehaviour
         _scene = new Scene();
         _scene.Parse(Path.Combine(Application.streamingAssetsPath, "scripts", "A1S1.txt"));
         _scene.Print();
-        _role = "Zhou Ping";
+        _selectedRole = "Lu Sifeng";
         _currLine = 0;
     }
 
@@ -259,7 +275,14 @@ public class ScriptReader : MonoBehaviour
             line.dialogue = ProcessLine(line.dialogue);
             var voice = _voices[line.role.ToLower()];
             // Debug.Log(role + ": " + line);
-            yield return _tts.GetAudio(line.dialogue, voice);
+            if (line.role == _selectedRole)
+            {
+                yield return _stt.WaitForInput();
+            }
+            else
+            {
+                yield return _tts.GetAudio(line.dialogue, voice);
+            }
         }
     }
 
@@ -268,6 +291,7 @@ public class ScriptReader : MonoBehaviour
     {
         if (_startScript)
         {
+            // TODO: disable start until the script is finished
             StartCoroutine(DoStartScript());
             _startScript = false;
         }
