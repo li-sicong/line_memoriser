@@ -2,7 +2,7 @@
 act:   2
 scene: 1
 synopsis: The farewell dialogue between Zhou Ping and Lu Sifeng before parting
-characters:  Lu Sifeng, Zhou Ping, Lu Gui (Secondary
+characters:  Lu Sifeng, Zhou Ping, Lu Gui (Secondary)
 =====
 (After Lunch. Beneath a dark, overcast sky, the afternoon is even more sultry and
 oppressive than the morning has been. The close, damp air is of the kind that makes

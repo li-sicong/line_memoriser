@@ -9,16 +9,17 @@ using TMPro;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Networking;
+using UnityEngine.SceneManagement;
 
 
-class Line
+public class Line
 {
     public string role;
     public string dialogue;
     public string stageDirectionPreLine;
 }
 
-class Scene
+public class Scene
 {
     public string actNum;
     public string sceneNum;
@@ -43,7 +44,15 @@ class Scene
         {
             scriptText = File.ReadAllText(filePath);
         }
+        DoParse(scriptText);
+    }
+    public void Parse(TextAsset fileContent)
+    {
+        DoParse(fileContent.text);
+    }
 
+    void DoParse(string scriptText)
+    {
         using (var reader = new StringReader(scriptText))
         {
             string line;
@@ -140,6 +149,7 @@ class Scene
                 dialogue = "End Scene"
             });
         }
+
     }
 
     Tuple<string, string, string> ParseLine(string line)
@@ -219,12 +229,8 @@ public class ScriptReader : MonoBehaviour
     TextMeshProUGUI _lineText;
     [SerializeField]
     TextMeshProUGUI _titleText;
-    Scene _scene;
-    Scene _sceneA2S1;
-    Scene _sceneA2S8;
-    Scene _sceneA3S5;
-    Scene _currScene;
     string _selectedRole;
+    public string SelectedRole { get => _selectedRole; set { _selectedRole = value; } }
     int _currLine;
     bool _startScript = false;
     float _touchDuration;
@@ -273,19 +279,19 @@ public class ScriptReader : MonoBehaviour
         // };
         // _scene = new Scene();
         // _scene.Parse(Path.Combine(Application.streamingAssetsPath, "scripts", "A1S1.txt"));
-        _sceneA2S1 = new Scene();
-        _sceneA2S1.Parse(Path.Combine(Application.streamingAssetsPath, "scripts", "A2S1.txt"));
+        // _sceneA2S1 = new Scene();
+        // _sceneA2S1.Parse(Path.Combine(Application.streamingAssetsPath, "scripts", "A2S1.txt"));
 
-        _sceneA2S8 = new Scene();
-        _sceneA2S8.Parse(Path.Combine(Application.streamingAssetsPath, "scripts", "A2S8.txt"));
+        // _sceneA2S8 = new Scene();
+        // _sceneA2S8.Parse(Path.Combine(Application.streamingAssetsPath, "scripts", "A2S8.txt"));
 
-        _sceneA3S5 = new Scene();
-        _sceneA3S5.Parse(Path.Combine(Application.streamingAssetsPath, "scripts", "A3S5.txt"));
+        // _sceneA3S5 = new Scene();
+        // _sceneA3S5.Parse(Path.Combine(Application.streamingAssetsPath, "scripts", "A3S5.txt"));
 
         // _scene.Print();
         _selectedRole = "Zhou Ping";
         _currLine = 0;
-        _currScene = null;
+        RestartScene();
     }
 
     public void StartScript()
@@ -310,40 +316,30 @@ public class ScriptReader : MonoBehaviour
         return line;
     }
 
-    public void PlayA2S1()
+    public void BackToSceneList()
     {
-        _currScene = _sceneA2S1;
-        RestartScene();
+        SceneManager.LoadScene("SceneList");
     }
-    public void PlayA2S8()
-    {
-        _currScene = _sceneA2S8;
-        RestartScene();
-    }
-    public void PlayA3S5()
-    {
-        _currScene = _sceneA3S5;
-        RestartScene();
-    }
+
 
     public void NextLine()
     {
-        if (_currScene == null)
+        if (PersistentData.Instance.Scene == null)
         {
             return;
         }
         StopAllCoroutines();
         _tts.StopAllCoroutines();
         _stt.StopAllCoroutines();
-        if (_currLine < _currScene.scripts.Count)
+        if (_currLine < PersistentData.Instance.Scene.scripts.Count)
         {
             _currLine += 1;
         }
-        StartCoroutine(DoStartScript(_currScene));
+        StartCoroutine(DoStartScript(PersistentData.Instance.Scene));
     }
     public void PrevLine()
     {
-        if (_currScene == null)
+        if (PersistentData.Instance.Scene == null)
         {
             return;
         }
@@ -354,11 +350,11 @@ public class ScriptReader : MonoBehaviour
         {
             _currLine -= 1;
         }
-        StartCoroutine(DoStartScript(_currScene));
+        StartCoroutine(DoStartScript(PersistentData.Instance.Scene));
     }
     public void RestartScene()
     {
-        if (_currScene == null)
+        if (PersistentData.Instance.Scene == null)
         {
             return;
         }
@@ -366,8 +362,8 @@ public class ScriptReader : MonoBehaviour
         _tts.StopAllCoroutines();
         _stt.StopAllCoroutines();
         _currLine = 0;
-        _titleText.text = $"A{_currScene.actNum}S{_currScene.sceneNum}: {_currScene.synopsis}";
-        StartCoroutine(DoStartScript(_currScene));
+        _titleText.text = $"A{PersistentData.Instance.Scene.actNum}S{PersistentData.Instance.Scene.sceneNum}: {PersistentData.Instance.Scene.synopsis}";
+        StartCoroutine(DoStartScript(PersistentData.Instance.Scene));
     }
 
     IEnumerator DoStartScript(Scene scene)
@@ -413,7 +409,7 @@ public class ScriptReader : MonoBehaviour
 
     void RevealSelectedRoleLine()
     {
-        var line = _currScene.scripts[_currLine];
+        var line = PersistentData.Instance.Scene.scripts[_currLine];
         var realRole = ProcessLine(line.role);
         realRole = _roleNicknames[realRole.ToLower().Trim()];
         // Display line
@@ -429,7 +425,7 @@ public class ScriptReader : MonoBehaviour
     }
     void ConcealSelectedRoleLine()
     {
-        var line = _currScene.scripts[_currLine];
+        var line = PersistentData.Instance.Scene.scripts[_currLine];
         var realRole = ProcessLine(line.role);
         realRole = _roleNicknames[realRole.ToLower().Trim()];
         // Display line

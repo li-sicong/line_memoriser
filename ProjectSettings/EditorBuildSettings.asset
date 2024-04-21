@@ -8,6 +8,12 @@ EditorBuildSettings:
   - enabled: 0
     path: Assets/Scenes/SampleScene.unity
     guid: 2cda990e2423bbf4892e6590ba056729
+  - enabled: 1
+    path: Assets/Scenes/SceneList.unity
+    guid: be82a40316d2f006eb78833edbd29207
+  - enabled: 1
+    path: Assets/Scenes/Main.unity
+    guid: 3fc8acdd13e6c734bafef6554d6fdbcd
   m_configObjects:
     com.unity.adaptiveperformance.google.android.provider_settings: {fileID: 11400000, guid: 1d70a299378b2178496543f22380ad5a, type: 2}
     com.unity.adaptiveperformance.loader_settings: {fileID: 11400000, guid: 092d372feea3eedb9a269a509a9ad218, type: 2}
