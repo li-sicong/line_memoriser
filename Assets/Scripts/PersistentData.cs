@@ -6,6 +6,7 @@ public class PersistentData : MonoBehaviour
 {
     public static PersistentData Instance;
     public Scene Scene;
+    public string SelectedRole;
     void Awake()
     {
         if (Instance == null)

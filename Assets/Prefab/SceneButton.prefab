@@ -147,7 +147,6 @@ GameObject:
   - component: {fileID: 6201501067088223855}
   - component: {fileID: 1379231868114465564}
   - component: {fileID: 818045511937268912}
-  - component: {fileID: 8394109466612638039}
   m_Layer: 5
   m_Name: SceneButton
   m_TagString: Untagged
@@ -258,7 +257,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 8394109466612638039}
+      - m_Target: {fileID: 0}
         m_TargetAssemblyTypeName: SceneLoader, Assembly-CSharp
         m_MethodName: LoadScene
         m_Mode: 1
@@ -270,15 +269,3 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
---- !u!114 &8394109466612638039
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2360050975016932395}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9d7b722d81f2577038bd5c2126accbf4, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 

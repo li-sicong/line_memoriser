@@ -229,8 +229,8 @@ public class ScriptReader : MonoBehaviour
     TextMeshProUGUI _lineText;
     [SerializeField]
     TextMeshProUGUI _titleText;
-    string _selectedRole;
-    public string SelectedRole { get => _selectedRole; set { _selectedRole = value; } }
+    [SerializeField]
+    TextMeshProUGUI _selectedRoleText;
     int _currLine;
     bool _startScript = false;
     float _touchDuration;
@@ -289,7 +289,6 @@ public class ScriptReader : MonoBehaviour
         // _sceneA3S5.Parse(Path.Combine(Application.streamingAssetsPath, "scripts", "A3S5.txt"));
 
         // _scene.Print();
-        _selectedRole = "Zhou Ping";
         _currLine = 0;
         RestartScene();
     }
@@ -363,6 +362,7 @@ public class ScriptReader : MonoBehaviour
         _stt.StopAllCoroutines();
         _currLine = 0;
         _titleText.text = $"A{PersistentData.Instance.Scene.actNum}S{PersistentData.Instance.Scene.sceneNum}: {PersistentData.Instance.Scene.synopsis}";
+        _selectedRoleText.text = $"Selected Role: {PersistentData.Instance.SelectedRole}";
         StartCoroutine(DoStartScript(PersistentData.Instance.Scene));
     }
 
@@ -378,7 +378,7 @@ public class ScriptReader : MonoBehaviour
             // Debug.Log(role + ": " + line);
 
             // Display line
-            if (realRole == _selectedRole.ToLower())
+            if (realRole == PersistentData.Instance.SelectedRole.ToLower())
             {
                 _lineText.text = $"{line.role}:";
             }
@@ -395,7 +395,7 @@ public class ScriptReader : MonoBehaviour
             }
 
             // Voice line
-            if (realRole == _selectedRole.ToLower())
+            if (realRole == PersistentData.Instance.SelectedRole.ToLower())
             {
                 yield return _stt.WaitForInput();
             }
@@ -429,7 +429,7 @@ public class ScriptReader : MonoBehaviour
         var realRole = ProcessLine(line.role);
         realRole = _roleNicknames[realRole.ToLower().Trim()];
         // Display line
-        if (realRole == _selectedRole.ToLower())
+        if (realRole == PersistentData.Instance.SelectedRole.ToLower())
         {
             _lineText.text = $"{line.role}:";
         }

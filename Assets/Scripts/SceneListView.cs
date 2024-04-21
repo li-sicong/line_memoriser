@@ -6,6 +6,8 @@ using System.Net.Http.Headers;
 using TMPro;
 using UnityEngine;
 using UnityEngine.Networking;
+using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
 public class SceneHeader
 {
@@ -91,6 +93,11 @@ public class SceneListView : MonoBehaviour
     GameObject sceneItemPrefab;
     [SerializeField]
     Transform sceneListContent;
+    [SerializeField]
+    SceneLoaderWindowController _sceneLoaderController;
+
+    SceneHeader _selectedScene;
+    string _selectedRole;
     // Start is called before the first frame update
     void Start()
     {
@@ -107,9 +114,11 @@ public class SceneListView : MonoBehaviour
             header.Parse(file);
             GameObject item = Instantiate(sceneItemPrefab);
             item.GetComponentInChildren<TextMeshProUGUI>().text = $"A{header.actNum}S{header.sceneNum}";
-            item.GetComponentInChildren<SceneLoader>().header = header;
+            // item.GetComponentInChildren<SceneLoader>().header = header;
+            item.GetComponentInChildren<Button>().onClick.AddListener(() => SelectScene(header)); 
             item.transform.SetParent(sceneListContent, false);
         }
+        BackToSceneList();
     }
 
     // Update is called once per frame
@@ -117,4 +126,32 @@ public class SceneListView : MonoBehaviour
     {
         
     }
+    public void BackToSceneList()
+    {
+        _sceneLoaderController.gameObject.SetActive(false);
+    }
+
+    public void SelectScene(SceneHeader header)
+    {
+        _selectedScene = header;
+        _sceneLoaderController.SetSceneName($"Act {header.actNum}, Scene {header.sceneNum}");
+        _sceneLoaderController.SetSynopsis(header.synopsis);
+        _sceneLoaderController.SetCharacters(header.characters);
+        _sceneLoaderController.gameObject.SetActive(true);
+    }
+
+    // public void SelectRole(string role)
+    // {
+    //     _selectedRole = role;
+    // }
+
+    public void LoadScene()
+    {
+        var scene = new Scene();
+        scene.Parse(_selectedScene.fileContent);
+        PersistentData.Instance.Scene = scene;
+        PersistentData.Instance.SelectedRole = _sceneLoaderController.SelectedRole();
+        SceneManager.LoadScene("Main");
+    }
+
 }
