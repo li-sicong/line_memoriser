@@ -29,23 +29,5 @@ public class TextToSpeechManager : MonoBehaviour
 
         yield return new WaitUntil(() => !audioSource.isPlaying);
     }
-    // public Task<AudioClip> GetAudio(string inputText, AzureSpeechEnums.ShortNames voiceName)
-    // {
-    //     return azureTextToSpeech.CallAzure(inputText, voiceName);
-    // }
-
-    public IEnumerator PlayAudioAndWait(AudioClip clip)
-    {
-        if (clip != null)
-        {
-            audioSource.clip = clip;
-        }
-        audioSource.Play();
-        while (audioSource.isPlaying)
-        {
-            yield return null;
-        }
-
-    }
 
 }

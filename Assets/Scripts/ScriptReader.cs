@@ -5,8 +5,10 @@ using System.IO;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using TheAshBot.Assets.TextAndVoiceGenerationToolkit.AzureSpeech.Core;
+using TMPro;
 using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.Networking;
 
 
 class Line
@@ -29,20 +31,20 @@ class Scene
     {
         _filePath = filePath;
         // TODO: portable way of streaming text (android uses UnityWebRequest)
-        // string sJson;
-        // if (Application.platform == RuntimePlatform.Android)
-        // {
-        //     UnityWebRequest www = UnityWebRequest.Get(filePath);
-        //     www.SendWebRequest();
-        //     while (!www.isDone) ;
-        //     sJson = www.downloadHandler.text;
-        // }
-        // else
-        // {
-        //     sJson = File.ReadAllText(filePath);
-        // }
+        string scriptText;
+        if (Application.platform == RuntimePlatform.Android)
+        {
+            UnityWebRequest www = UnityWebRequest.Get(filePath);
+            www.SendWebRequest();
+            while (!www.isDone) ;
+            scriptText = www.downloadHandler.text;
+        }
+        else
+        {
+            scriptText = File.ReadAllText(filePath);
+        }
 
-        using (StreamReader reader = new StreamReader(filePath))
+        using (var reader = new StringReader(scriptText))
         {
             string line;
             // Parse preamble
@@ -212,11 +214,21 @@ public class ScriptReader : MonoBehaviour
     [SerializeField]
     TextToSpeechManager _tts;
     [SerializeField]
-    SpeechToTextManager _stt;
+    SpeechOnlyManager _stt;
+    [SerializeField]
+    TextMeshProUGUI _lineText;
+    [SerializeField]
+    TextMeshProUGUI _titleText;
     Scene _scene;
+    Scene _sceneA2S1;
+    Scene _sceneA2S8;
+    Scene _sceneA3S5;
+    Scene _currScene;
     string _selectedRole;
     int _currLine;
     bool _startScript = false;
+    float _touchDuration;
+    Touch _touch;
     static Dictionary<string,AzureSpeechEnums.ShortNames> _voices = new Dictionary<string, AzureSpeechEnums.ShortNames> 
     {
         {"narrator", AzureSpeechEnums.ShortNames.en_GB_SoniaNeural},
@@ -230,6 +242,22 @@ public class ScriptReader : MonoBehaviour
         {"lu dahai", AzureSpeechEnums.ShortNames.en_GB_EthanNeural},
         {"default", AzureSpeechEnums.ShortNames.en_GB_RyanNeural},
     };
+    static Dictionary<string, string> _roleNicknames = new Dictionary<string, string> 
+    {
+        {"narrator", "narrator"},
+        {"zhou puyuan", "zhou puyuan"},
+        {"zhou ping", "zhou ping"},
+        {"voice outside", "zhou ping"}, // A3S5
+        {"zhou fanyi", "zhou fanyi"},
+        {"zhou chong", "zhou chong"},
+        {"lu gui", "lu gui"},
+        {"lu shiping", "lu shiping"},
+        {"mrs. lu", "lu shiping"}, // A3S5
+        {"mrs. lu's voice", "lu shiping"}, // A3S5
+        {"lu sifeng", "lu sifeng"},
+        {"lu dahai", "lu dahai"},
+        {"lu dahai's voice", "lu dahai"}, // A3S5
+    };
     // Start is called before the first frame update
     void Start()
     {
@@ -237,17 +265,27 @@ public class ScriptReader : MonoBehaviour
         //     Tuple.Create("Narrator", "Act 1, Scene 7"),
         //     Tuple.Create("Narrator", "Zhou Puyuan reminisces about his old lover to Zhou Ping"),
         //     Tuple.Create("Narrator", "Start scene"),
-        //     Tuple.Create("Zhou Puyuan", "Oh, no! Who’s been opening these windows?"),
+        //     Tuple.Create("Zhou Puyuan", "Oh, no! Who's been opening these windows?"),
         //     Tuple.Create("Zhou Ping", "Chong and I opened them."),
-        //     Tuple.Create("Zhou Puyuan", "Shut them. (Taking off his spectacles and wiping them) I don’t want the servants running in and out of this room all the time. I’ll be resting in here shortly and I don’t want to be disturbed."),
+        //     Tuple.Create("Zhou Puyuan", "Shut them. (Taking off his spectacles and wiping them) I don't want the servants running in and out of this room all the time. I'll be resting in here shortly and I don't want to be disturbed."),
         //     Tuple.Create("Zhou Ping", "Sure"),
         //     Tuple.Create("Narrator", "End scene"),
         // };
-        _scene = new Scene();
-        _scene.Parse(Path.Combine(Application.streamingAssetsPath, "scripts", "A1S1.txt"));
-        _scene.Print();
-        _selectedRole = "Lu Sifeng";
+        // _scene = new Scene();
+        // _scene.Parse(Path.Combine(Application.streamingAssetsPath, "scripts", "A1S1.txt"));
+        _sceneA2S1 = new Scene();
+        _sceneA2S1.Parse(Path.Combine(Application.streamingAssetsPath, "scripts", "A2S1.txt"));
+
+        _sceneA2S8 = new Scene();
+        _sceneA2S8.Parse(Path.Combine(Application.streamingAssetsPath, "scripts", "A2S8.txt"));
+
+        _sceneA3S5 = new Scene();
+        _sceneA3S5.Parse(Path.Combine(Application.streamingAssetsPath, "scripts", "A3S5.txt"));
+
+        // _scene.Print();
+        _selectedRole = "Zhou Ping";
         _currLine = 0;
+        _currScene = null;
     }
 
     public void StartScript()
@@ -259,29 +297,155 @@ public class ScriptReader : MonoBehaviour
     {
         return Regex.Replace(line, @"\([^)]*\)", " ");;
     }
+    string ReplaceHardPronunciations(string line)
+    {
+        return Regex.Replace(line, @"ma'am", "mam", RegexOptions.IgnoreCase);;
+    }
+
 
     string ProcessLine(string line)
     {
         line = RemoveStageDirections(line);
+        line = ReplaceHardPronunciations(line);
         return line;
     }
 
-    public IEnumerator DoStartScript()
+    public void PlayA2S1()
     {
-        for (int i = 0; i < _scene.scripts.Count; ++i)
+        _currScene = _sceneA2S1;
+        RestartScene();
+    }
+    public void PlayA2S8()
+    {
+        _currScene = _sceneA2S8;
+        RestartScene();
+    }
+    public void PlayA3S5()
+    {
+        _currScene = _sceneA3S5;
+        RestartScene();
+    }
+
+    public void NextLine()
+    {
+        if (_currScene == null)
         {
-            var line = _scene.scripts[i];
-            line.role = ProcessLine(line.role);
-            line.dialogue = ProcessLine(line.dialogue);
-            var voice = _voices[line.role.ToLower()];
+            return;
+        }
+        StopAllCoroutines();
+        _tts.StopAllCoroutines();
+        _stt.StopAllCoroutines();
+        if (_currLine < _currScene.scripts.Count)
+        {
+            _currLine += 1;
+        }
+        StartCoroutine(DoStartScript(_currScene));
+    }
+    public void PrevLine()
+    {
+        if (_currScene == null)
+        {
+            return;
+        }
+        StopAllCoroutines();
+        _tts.StopAllCoroutines();
+        _stt.StopAllCoroutines();
+        if (_currLine > 0)
+        {
+            _currLine -= 1;
+        }
+        StartCoroutine(DoStartScript(_currScene));
+    }
+    public void RestartScene()
+    {
+        if (_currScene == null)
+        {
+            return;
+        }
+        StopAllCoroutines();
+        _tts.StopAllCoroutines();
+        _stt.StopAllCoroutines();
+        _currLine = 0;
+        _titleText.text = $"A{_currScene.actNum}S{_currScene.sceneNum}: {_currScene.synopsis}";
+        StartCoroutine(DoStartScript(_currScene));
+    }
+
+    IEnumerator DoStartScript(Scene scene)
+    {
+        while (_currLine < scene.scripts.Count)
+        {
+            var line = scene.scripts[_currLine];
+            var voiceDialogue = ProcessLine(line.dialogue);
+            var realRole = ProcessLine(line.role);
+            realRole = _roleNicknames[realRole.ToLower().Trim()];
+            var voice = _voices[realRole];
             // Debug.Log(role + ": " + line);
-            if (line.role == _selectedRole)
+
+            // Display line
+            if (realRole == _selectedRole.ToLower())
+            {
+                _lineText.text = $"{line.role}:";
+            }
+            else
+            {
+                if (line.stageDirectionPreLine != "")
+                {
+                    _lineText.text = $"{line.role} {line.stageDirectionPreLine}: {line.dialogue}";
+                }
+                else
+                {
+                    _lineText.text = $"{line.role}: {line.dialogue}";
+                }
+            }
+
+            // Voice line
+            if (realRole == _selectedRole.ToLower())
             {
                 yield return _stt.WaitForInput();
             }
             else
             {
-                yield return _tts.GetAudio(line.dialogue, voice);
+                yield return _tts.GetAudio(voiceDialogue, voice);
+            }
+            _currLine++;
+        }
+    }
+
+    void RevealSelectedRoleLine()
+    {
+        var line = _currScene.scripts[_currLine];
+        var realRole = ProcessLine(line.role);
+        realRole = _roleNicknames[realRole.ToLower().Trim()];
+        // Display line
+        if (line.stageDirectionPreLine != "")
+        {
+            _lineText.text = $"{line.role} {line.stageDirectionPreLine}: {line.dialogue}";
+        }
+        else
+        {
+            _lineText.text = $"{line.role}: {line.dialogue}";
+        }
+
+    }
+    void ConcealSelectedRoleLine()
+    {
+        var line = _currScene.scripts[_currLine];
+        var realRole = ProcessLine(line.role);
+        realRole = _roleNicknames[realRole.ToLower().Trim()];
+        // Display line
+        if (realRole == _selectedRole.ToLower())
+        {
+            _lineText.text = $"{line.role}:";
+        }
+        else
+        {
+            if (line.stageDirectionPreLine != "")
+            {
+                _lineText.text = $"{line.role} {line.stageDirectionPreLine}: {line.dialogue}";
+            }
+            else
+            {
+                _lineText.text = $"{line.role}: {line.dialogue}";
             }
         }
     }
@@ -289,11 +453,40 @@ public class ScriptReader : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (_startScript)
+        // if (_startScript)
+        // {
+        //     // TODO: disable start until the script is finished
+        //     StartCoroutine(DoStartScript());
+        //     _startScript = false;
+        // }
+        if (Input.touchCount > 0)
         {
-            // TODO: disable start until the script is finished
-            StartCoroutine(DoStartScript());
-            _startScript = false;
+            _touch = Input.GetTouch(0);
+
+            if (_touch.phase == TouchPhase.Began)
+            {
+                _touchDuration = 0;
+            }
+
+            if (_touch.phase == TouchPhase.Stationary || _touch.phase == TouchPhase.Moved)
+            {
+                _touchDuration += Time.deltaTime;
+
+                // Trigger event X if touch is held for more than 1 second
+                if (_touchDuration > 1.0f)
+                {
+                    RevealSelectedRoleLine();
+                }
+            }
+
+            if (_touch.phase == TouchPhase.Ended)
+            {
+                // Trigger event Y when touch is released after a hold
+                if (_touchDuration > 1.0f)
+                {
+                    ConcealSelectedRoleLine();
+                }
+            }
         }
         
     }
