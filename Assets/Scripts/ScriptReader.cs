@@ -234,9 +234,12 @@ public class ScriptReader : MonoBehaviour
     TextMeshProUGUI _selectedRoleText;
     [SerializeField]
     TextMeshProUGUI _playButtonText;
+    bool _play;
+    [SerializeField]
+    TextMeshProUGUI _listenModeButtonText;
+    bool _listenMode;
     [SerializeField]
     Slider _progressSlider;
-    bool _play;
     int _currLine;
     int currLine
     {
@@ -285,6 +288,8 @@ public class ScriptReader : MonoBehaviour
         currLine = 0;
         _play = true;
         _playButtonText.text = "Pause";
+        _listenMode = false;
+        _listenModeButtonText.text = "Listen Mode";
         RestartScene();
         _progressSlider.wholeNumbers = true;
     }
@@ -308,6 +313,12 @@ public class ScriptReader : MonoBehaviour
         }
         _play = !_play;
         _playButtonText.text = _play? "Pause" : "Play";
+    }
+
+    public void ToggleListenMode()
+    {
+        _listenMode = !_listenMode;
+        _listenModeButtonText.text = _listenMode? "Interact Mode" : "Listen Mode";
     }
 
     string RemoveStageDirections(string line)
@@ -402,9 +413,9 @@ public class ScriptReader : MonoBehaviour
             // Debug.Log(role + ": " + line);
 
             // Display line
-            if (realRole == PersistentData.Instance.SelectedRole.ToLower())
+            if (!_listenMode && realRole == PersistentData.Instance.SelectedRole.ToLower())
             {
-                _lineText.text = $"{line.role}:";
+                _lineText.text = $"{line.role}: (Long hold to reveal)";
             }
             else
             {
@@ -421,7 +432,14 @@ public class ScriptReader : MonoBehaviour
             // Voice line
             if (realRole == PersistentData.Instance.SelectedRole.ToLower())
             {
-                yield return _stt.WaitForInput();
+                if (_listenMode)
+                {
+                    yield return new WaitForSeconds(3);
+                }
+                else
+                {
+                    yield return _stt.WaitForInput();
+                }
             }
             else
             {
@@ -453,7 +471,7 @@ public class ScriptReader : MonoBehaviour
         var realRole = ProcessLine(line.role);
         realRole = _roleNicknames[realRole.ToLower().Trim()];
         // Display line
-        if (realRole == PersistentData.Instance.SelectedRole.ToLower())
+        if (!_listenMode && realRole == PersistentData.Instance.SelectedRole.ToLower())
         {
             _lineText.text = $"{line.role}: (Long hold to reveal)";
         }
