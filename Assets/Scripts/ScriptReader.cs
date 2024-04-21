@@ -247,7 +247,16 @@ public class ScriptReader : MonoBehaviour
         set
         {
             _currLine = value; 
-            _progressSlider.value = value;
+            _progressSlider.SetValueWithoutNotify(value); // Do not set value directly, otherwise triggering a cascade of PlaySceneAtLine
+        }
+    }
+    int _endLine;
+    int endLine
+    {
+        get => _endLine;
+        set
+        {
+            _endLine = value; 
         }
     }
     float _touchDuration;
@@ -309,6 +318,7 @@ public class ScriptReader : MonoBehaviour
         }
         else
         {
+            endLine = PersistentData.Instance.Scene.scripts.Count;
             StartCoroutine(DoStartScript(PersistentData.Instance.Scene));
         }
         _play = !_play;
@@ -346,43 +356,28 @@ public class ScriptReader : MonoBehaviour
 
     public void NextLine()
     {
-        if (PersistentData.Instance.Scene == null)
-        {
-            return;
-        }
-        StopPlaying();
         if (currLine < PersistentData.Instance.Scene.scripts.Count)
         {
             currLine += 1;
         }
-        StartCoroutine(DoStartScript(PersistentData.Instance.Scene));
+        PlaySceneAtLine(currLine);
     }
     public void PrevLine()
     {
-        if (PersistentData.Instance.Scene == null)
-        {
-            return;
-        }
-        StopPlaying();
         if (currLine > 0)
         {
             currLine -= 1;
         }
-        StartCoroutine(DoStartScript(PersistentData.Instance.Scene));
+        PlaySceneAtLine(currLine);
     }
     public void RestartScene()
     {
-        if (PersistentData.Instance.Scene == null)
-        {
-            return;
-        }
-        StopPlaying();
         currLine = 0;
         _titleText.text = $"A{PersistentData.Instance.Scene.actNum}S{PersistentData.Instance.Scene.sceneNum}: {PersistentData.Instance.Scene.synopsis}";
         _selectedRoleText.text = $"Selected Role: {PersistentData.Instance.SelectedRole}";
         _progressSlider.minValue = 0;
         _progressSlider.maxValue = PersistentData.Instance.Scene.scripts.Count - 1;
-        StartCoroutine(DoStartScript(PersistentData.Instance.Scene));
+        PlaySceneAtLine(currLine);
     }
 
     public void PlaySceneAtLine(float line)
@@ -398,12 +393,21 @@ public class ScriptReader : MonoBehaviour
         }
         StopPlaying();
         currLine = lineInt;
+        if (_play)
+        {
+            endLine = PersistentData.Instance.Scene.scripts.Count;
+        }
+        else
+        {
+            endLine = currLine + 1;
+        }
         StartCoroutine(DoStartScript(PersistentData.Instance.Scene));
     }
 
     IEnumerator DoStartScript(Scene scene)
     {
-        while (currLine < scene.scripts.Count)
+        Debug.Log($"{currLine} , {endLine}");
+        while (currLine < endLine)
         {
             var line = scene.scripts[currLine];
             var voiceDialogue = ProcessLine(line.dialogue);
