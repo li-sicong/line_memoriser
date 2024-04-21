@@ -234,11 +234,22 @@ public class ScriptReader : MonoBehaviour
     TextMeshProUGUI _selectedRoleText;
     [SerializeField]
     TextMeshProUGUI _playButtonText;
+    [SerializeField]
+    Slider _progressSlider;
     bool _play;
     int _currLine;
-    bool _startScript = false;
+    int currLine
+    {
+        get => _currLine;
+        set
+        {
+            _currLine = value; 
+            _progressSlider.value = value;
+        }
+    }
     float _touchDuration;
     Touch _touch;
+
     static Dictionary<string,AzureSpeechEnums.ShortNames> _voices = new Dictionary<string, AzureSpeechEnums.ShortNames> 
     {
         {"narrator", AzureSpeechEnums.ShortNames.en_GB_SoniaNeural},
@@ -271,37 +282,11 @@ public class ScriptReader : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
-        // _script = new List<Tuple<string, string>>{
-        //     Tuple.Create("Narrator", "Act 1, Scene 7"),
-        //     Tuple.Create("Narrator", "Zhou Puyuan reminisces about his old lover to Zhou Ping"),
-        //     Tuple.Create("Narrator", "Start scene"),
-        //     Tuple.Create("Zhou Puyuan", "Oh, no! Who's been opening these windows?"),
-        //     Tuple.Create("Zhou Ping", "Chong and I opened them."),
-        //     Tuple.Create("Zhou Puyuan", "Shut them. (Taking off his spectacles and wiping them) I don't want the servants running in and out of this room all the time. I'll be resting in here shortly and I don't want to be disturbed."),
-        //     Tuple.Create("Zhou Ping", "Sure"),
-        //     Tuple.Create("Narrator", "End scene"),
-        // };
-        // _scene = new Scene();
-        // _scene.Parse(Path.Combine(Application.streamingAssetsPath, "scripts", "A1S1.txt"));
-        // _sceneA2S1 = new Scene();
-        // _sceneA2S1.Parse(Path.Combine(Application.streamingAssetsPath, "scripts", "A2S1.txt"));
-
-        // _sceneA2S8 = new Scene();
-        // _sceneA2S8.Parse(Path.Combine(Application.streamingAssetsPath, "scripts", "A2S8.txt"));
-
-        // _sceneA3S5 = new Scene();
-        // _sceneA3S5.Parse(Path.Combine(Application.streamingAssetsPath, "scripts", "A3S5.txt"));
-
-        // _scene.Print();
-        _currLine = 0;
+        currLine = 0;
         _play = true;
         _playButtonText.text = "Pause";
         RestartScene();
-    }
-
-    public void StartScript()
-    {
-        _startScript = true;
+        _progressSlider.wholeNumbers = true;
     }
 
     void StopPlaying()
@@ -355,9 +340,9 @@ public class ScriptReader : MonoBehaviour
             return;
         }
         StopPlaying();
-        if (_currLine < PersistentData.Instance.Scene.scripts.Count)
+        if (currLine < PersistentData.Instance.Scene.scripts.Count)
         {
-            _currLine += 1;
+            currLine += 1;
         }
         StartCoroutine(DoStartScript(PersistentData.Instance.Scene));
     }
@@ -368,9 +353,9 @@ public class ScriptReader : MonoBehaviour
             return;
         }
         StopPlaying();
-        if (_currLine > 0)
+        if (currLine > 0)
         {
-            _currLine -= 1;
+            currLine -= 1;
         }
         StartCoroutine(DoStartScript(PersistentData.Instance.Scene));
     }
@@ -381,17 +366,35 @@ public class ScriptReader : MonoBehaviour
             return;
         }
         StopPlaying();
-        _currLine = 0;
+        currLine = 0;
         _titleText.text = $"A{PersistentData.Instance.Scene.actNum}S{PersistentData.Instance.Scene.sceneNum}: {PersistentData.Instance.Scene.synopsis}";
         _selectedRoleText.text = $"Selected Role: {PersistentData.Instance.SelectedRole}";
+        _progressSlider.minValue = 0;
+        _progressSlider.maxValue = PersistentData.Instance.Scene.scripts.Count - 1;
+        StartCoroutine(DoStartScript(PersistentData.Instance.Scene));
+    }
+
+    public void PlaySceneAtLine(float line)
+    {
+        var lineInt = (int)line;
+        if (PersistentData.Instance.Scene == null)
+        {
+            return;
+        }
+        if (lineInt < 0 || lineInt >= PersistentData.Instance.Scene.scripts.Count)
+        {
+            return;
+        }
+        StopPlaying();
+        currLine = lineInt;
         StartCoroutine(DoStartScript(PersistentData.Instance.Scene));
     }
 
     IEnumerator DoStartScript(Scene scene)
     {
-        while (_currLine < scene.scripts.Count)
+        while (currLine < scene.scripts.Count)
         {
-            var line = scene.scripts[_currLine];
+            var line = scene.scripts[currLine];
             var voiceDialogue = ProcessLine(line.dialogue);
             var realRole = ProcessLine(line.role);
             realRole = _roleNicknames[realRole.ToLower().Trim()];
@@ -424,13 +427,13 @@ public class ScriptReader : MonoBehaviour
             {
                 yield return _tts.GetAudio(voiceDialogue, voice);
             }
-            _currLine++;
+            currLine++;
         }
     }
 
     void RevealSelectedRoleLine()
     {
-        var line = PersistentData.Instance.Scene.scripts[_currLine];
+        var line = PersistentData.Instance.Scene.scripts[currLine];
         var realRole = ProcessLine(line.role);
         realRole = _roleNicknames[realRole.ToLower().Trim()];
         // Display line
@@ -446,13 +449,13 @@ public class ScriptReader : MonoBehaviour
     }
     void ConcealSelectedRoleLine()
     {
-        var line = PersistentData.Instance.Scene.scripts[_currLine];
+        var line = PersistentData.Instance.Scene.scripts[currLine];
         var realRole = ProcessLine(line.role);
         realRole = _roleNicknames[realRole.ToLower().Trim()];
         // Display line
         if (realRole == PersistentData.Instance.SelectedRole.ToLower())
         {
-            _lineText.text = $"{line.role}:";
+            _lineText.text = $"{line.role}: (Long hold to reveal)";
         }
         else
         {
@@ -470,12 +473,6 @@ public class ScriptReader : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        // if (_startScript)
-        // {
-        //     // TODO: disable start until the script is finished
-        //     StartCoroutine(DoStartScript());
-        //     _startScript = false;
-        // }
         if (Input.touchCount > 0)
         {
             _touch = Input.GetTouch(0);
