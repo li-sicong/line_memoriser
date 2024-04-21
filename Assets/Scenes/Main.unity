@@ -233,7 +233,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_SizeDelta: {x: 40, y: -140}
   m_Pivot: {x: 0, y: 1}
 --- !u!114 &236453348
 MonoBehaviour:
@@ -242,7 +242,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 236453346}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3245ec927659c4140ac4f8d17403cc18, type: 3}
   m_Name: 
@@ -681,7 +681,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 0, y: 0, z: 0, w: 0}
+  m_margin: {x: 19.345825, y: 0, z: 24.37564, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0
@@ -2922,9 +2922,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 644710602}
-        m_TargetAssemblyTypeName: SpeechOnlyManager, Assembly-CSharp
-        m_MethodName: StopRecording
+      - m_Target: {fileID: 1766323798}
+        m_TargetAssemblyTypeName: ScriptReader, Assembly-CSharp
+        m_MethodName: TogglePlay
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -3097,6 +3097,7 @@ MonoBehaviour:
   _lineText: {fileID: 487274272}
   _titleText: {fileID: 1112196983}
   _selectedRoleText: {fileID: 563843527}
+  _playButtonText: {fileID: 746400096}
 --- !u!1 &1909861200
 GameObject:
   m_ObjectHideFlags: 0

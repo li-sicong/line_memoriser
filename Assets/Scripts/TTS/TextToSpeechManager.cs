@@ -18,6 +18,15 @@ public class TextToSpeechManager : MonoBehaviour
         audioSource = GetComponent<AudioSource>();
     }
 
+    public void StopPlaying()
+    {
+        if (audioSource != null && audioSource.isPlaying)
+        {
+            audioSource.Stop();
+        }
+        StopAllCoroutines();
+    }
+
     public IEnumerator GetAudio(string inputText, AzureSpeechEnums.ShortNames voiceName)
     {
         Task<AudioClip> task = azureTextToSpeech.CallAzure(inputText, voiceName);

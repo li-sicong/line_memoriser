@@ -10,6 +10,7 @@ using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Networking;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
 
 public class Line
@@ -231,6 +232,9 @@ public class ScriptReader : MonoBehaviour
     TextMeshProUGUI _titleText;
     [SerializeField]
     TextMeshProUGUI _selectedRoleText;
+    [SerializeField]
+    TextMeshProUGUI _playButtonText;
+    bool _play;
     int _currLine;
     bool _startScript = false;
     float _touchDuration;
@@ -290,12 +294,35 @@ public class ScriptReader : MonoBehaviour
 
         // _scene.Print();
         _currLine = 0;
+        _play = true;
+        _playButtonText.text = "Pause";
         RestartScene();
     }
 
     public void StartScript()
     {
         _startScript = true;
+    }
+
+    void StopPlaying()
+    {
+        _tts.StopPlaying();
+        _stt.StopAllCoroutines();
+        StopAllCoroutines();
+    }
+
+    public void TogglePlay()
+    {
+        if (_play)
+        {
+            StopPlaying();
+        }
+        else
+        {
+            StartCoroutine(DoStartScript(PersistentData.Instance.Scene));
+        }
+        _play = !_play;
+        _playButtonText.text = _play? "Pause" : "Play";
     }
 
     string RemoveStageDirections(string line)
@@ -327,9 +354,7 @@ public class ScriptReader : MonoBehaviour
         {
             return;
         }
-        StopAllCoroutines();
-        _tts.StopAllCoroutines();
-        _stt.StopAllCoroutines();
+        StopPlaying();
         if (_currLine < PersistentData.Instance.Scene.scripts.Count)
         {
             _currLine += 1;
@@ -342,9 +367,7 @@ public class ScriptReader : MonoBehaviour
         {
             return;
         }
-        StopAllCoroutines();
-        _tts.StopAllCoroutines();
-        _stt.StopAllCoroutines();
+        StopPlaying();
         if (_currLine > 0)
         {
             _currLine -= 1;
@@ -357,9 +380,7 @@ public class ScriptReader : MonoBehaviour
         {
             return;
         }
-        StopAllCoroutines();
-        _tts.StopAllCoroutines();
-        _stt.StopAllCoroutines();
+        StopPlaying();
         _currLine = 0;
         _titleText.text = $"A{PersistentData.Instance.Scene.actNum}S{PersistentData.Instance.Scene.sceneNum}: {PersistentData.Instance.Scene.synopsis}";
         _selectedRoleText.text = $"Selected Role: {PersistentData.Instance.SelectedRole}";
