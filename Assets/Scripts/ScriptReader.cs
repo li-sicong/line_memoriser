@@ -47,10 +47,11 @@ public class Scene
         }
         DoParse(scriptText);
     }
-    public void Parse(TextAsset fileContent)
+    public void ParseContents(string fileContent)
     {
-        DoParse(fileContent.text);
+        DoParse(fileContent);
     }
+
 
     void DoParse(string scriptText)
     {
@@ -83,24 +84,25 @@ public class Scene
 
             line = reader.ReadLine();
             Debug.Assert(line == "=====");
-            scripts.Add(new Line
-            {
-                role = "Narrator",
-                stageDirectionPreLine = "",
-                dialogue = $"Act {actNum}, Scene {sceneNum}"
-            });
-            scripts.Add(new Line
-            {
-                role = "Narrator",
-                stageDirectionPreLine = "",
-                dialogue = synopsis
-            });
-            scripts.Add(new Line
-            {
-                role = "Narrator",
-                stageDirectionPreLine = "",
-                dialogue = "Start Scene"
-            });
+
+            // scripts.Add(new Line
+            // {
+            //     role = "Narrator",
+            //     stageDirectionPreLine = "",
+            //     dialogue = $"Act {actNum}, Scene {sceneNum}"
+            // });
+            // scripts.Add(new Line
+            // {
+            //     role = "Narrator",
+            //     stageDirectionPreLine = "",
+            //     dialogue = synopsis
+            // });
+            // scripts.Add(new Line
+            // {
+            //     role = "Narrator",
+            //     stageDirectionPreLine = "",
+            //     dialogue = "Start Scene"
+            // });
 
             // Parse script
             // Find first role (discard all texts before first role appears)
@@ -143,12 +145,12 @@ public class Scene
                 stageDirectionPreLine = currStageDirection,
                 dialogue = currDialogue
             });
-            scripts.Add(new Line
-            {
-                role = "Narrator",
-                stageDirectionPreLine = "",
-                dialogue = "End Scene"
-            });
+            // scripts.Add(new Line
+            // {
+            //     role = "Narrator",
+            //     stageDirectionPreLine = "",
+            //     dialogue = "End Scene"
+            // });
         }
 
     }
@@ -176,14 +178,15 @@ public class Scene
         return Tuple.Create("", "", "");
     }
 
-    public void Print()
+    public override string ToString()
     {
-        Debug.Log("=====");
-        Debug.Log("Act: " + actNum);
-        Debug.Log("Scene: " + sceneNum);
-        Debug.Log("synopsis: " + synopsis);
-        Debug.Log("characters: " + characters);
-        Debug.Log("=====");
+        var script = new List<string>();
+        script.Add("=====");
+        script.Add("Act: " + actNum);
+        script.Add("Scene: " + sceneNum);
+        script.Add("synopsis: " + synopsis);
+        script.Add("characters: " + characters);
+        script.Add("=====");
 
         foreach (var line in scripts)
         {
@@ -194,12 +197,21 @@ public class Scene
             // }
             // lineTxt += ": " + line.dialogue;
             // Debug.Log(lineTxt);
-            Debug.Log("------------");
-            Debug.Log(line.role);
-            Debug.Log(line.stageDirectionPreLine);
-            Debug.Log(line.dialogue);
-            Debug.Log("------------");
+            script.Add($"{line.role} {line.stageDirectionPreLine}: {line.dialogue}");
         }
+        return string.Join(Environment.NewLine, script);
+    }
+    public void Write()
+    {
+        string folderPath = Path.Combine(Application.persistentDataPath, "LatestScripts");
+        string filePath = Path.Combine(folderPath, $"A{actNum}S{sceneNum}.txt");
+        if (!Directory.Exists(folderPath))
+        {
+            Directory.CreateDirectory(folderPath);
+            Debug.Log("Directory created: " + folderPath);
+        }
+        File.WriteAllText(filePath, ToString());
+        Debug.Log("Scene saved to: " + filePath);
     }
 
     // public List<Tuple<string, string, string>> BuildNarration()
@@ -423,14 +435,7 @@ public class ScriptReader : MonoBehaviour
             }
             else
             {
-                if (line.stageDirectionPreLine != "")
-                {
-                    _lineText.text = $"{line.role} {line.stageDirectionPreLine}: {line.dialogue}";
-                }
-                else
-                {
-                    _lineText.text = $"{line.role}: {line.dialogue}";
-                }
+                _lineText.text = $"{line.role} {line.stageDirectionPreLine}: {line.dialogue}";
             }
 
             // Voice line
@@ -459,14 +464,7 @@ public class ScriptReader : MonoBehaviour
         var realRole = ProcessLine(line.role);
         realRole = _roleNicknames[realRole.ToLower().Trim()];
         // Display line
-        if (line.stageDirectionPreLine != "")
-        {
-            _lineText.text = $"{line.role} {line.stageDirectionPreLine}: {line.dialogue}";
-        }
-        else
-        {
-            _lineText.text = $"{line.role}: {line.dialogue}";
-        }
+        _lineText.text = $"{line.role} {line.stageDirectionPreLine}: {line.dialogue}";
 
     }
     void ConcealSelectedRoleLine()
@@ -481,15 +479,17 @@ public class ScriptReader : MonoBehaviour
         }
         else
         {
-            if (line.stageDirectionPreLine != "")
-            {
-                _lineText.text = $"{line.role} {line.stageDirectionPreLine}: {line.dialogue}";
-            }
-            else
-            {
-                _lineText.text = $"{line.role}: {line.dialogue}";
-            }
+            _lineText.text = $"{line.role} {line.stageDirectionPreLine}: {line.dialogue}";
         }
+    }
+
+    public void SaveScene()
+    {
+        if (PersistentData.Instance.Scene == null)
+        {
+            return;
+        }
+        PersistentData.Instance.Scene.Write();
     }
 
     // Update is called once per frame

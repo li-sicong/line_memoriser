@@ -15,15 +15,13 @@ public class SceneHeader
     public string sceneNum;
     public string synopsis;
     public List<string> characters;
-    public string filePath;
-    public TextAsset fileContent;
+    public TextAsset initialFileContent;
     /// <summary>
     /// Parse scene header from a file
     /// </summary>
     /// <param name="filePath"></param>
     public void Parse(string filePath)
     {
-        this.filePath = filePath;
         // TODO: portable way of streaming text (android uses UnityWebRequest)
         string scriptText;
         if (Application.platform == RuntimePlatform.Android)
@@ -46,7 +44,7 @@ public class SceneHeader
     /// <param name="filePath"></param>
     public void Parse(TextAsset fileContent)
     {
-        this.fileContent = fileContent;
+        initialFileContent = fileContent;
         DoParse(fileContent.text);
     }
 
@@ -97,7 +95,6 @@ public class SceneListView : MonoBehaviour
     SceneLoaderWindowController _sceneLoaderController;
 
     SceneHeader _selectedScene;
-    string _selectedRole;
     // Start is called before the first frame update
     void Start()
     {
@@ -140,15 +137,24 @@ public class SceneListView : MonoBehaviour
         _sceneLoaderController.gameObject.SetActive(true);
     }
 
-    // public void SelectRole(string role)
-    // {
-    //     _selectedRole = role;
-    // }
-
     public void LoadScene()
     {
         var scene = new Scene();
-        scene.Parse(_selectedScene.fileContent);
+        string folderPath = Path.Combine(Application.persistentDataPath, "LatestScripts");
+        string filePath = Path.Combine(folderPath, _selectedScene.initialFileContent.name + ".txt");
+        Debug.Log($"Trying to load latest script: {filePath}");
+        if (File.Exists(filePath))
+        {
+            Debug.Log($"Loading latest script: {filePath}");
+            string contents = File.ReadAllText(filePath);
+            scene.ParseContents(contents);
+        }
+        else
+        {
+            Debug.Log($"Loading initial script: {_selectedScene.initialFileContent.name}");
+            scene.ParseContents(_selectedScene.initialFileContent.text);
+        }
+
         PersistentData.Instance.Scene = scene;
         PersistentData.Instance.SelectedRole = _sceneLoaderController.SelectedRole();
         SceneManager.LoadScene("Main");
