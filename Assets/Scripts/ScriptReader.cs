@@ -635,6 +635,10 @@ public class ScriptReader : MonoBehaviour
             if (_touch.phase == TouchPhase.Began)
             {
                 _touchDuration = 0;
+                if (_touch.tapCount == 2)
+                {
+                    NextLine();
+                }
             }
 
             if (_touch.phase == TouchPhase.Stationary || _touch.phase == TouchPhase.Moved)
