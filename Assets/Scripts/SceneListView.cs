@@ -4,6 +4,7 @@ using System.IO;
 using System.Linq;
 using System.Net.Http.Headers;
 using TMPro;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Networking;
 using UnityEngine.SceneManagement;
@@ -133,9 +134,13 @@ public class SceneListView : MonoBehaviour
         _selectedScene = header;
         _sceneLoaderController.SetSceneName($"Act {header.actNum}, Scene {header.sceneNum}");
         _sceneLoaderController.SetSynopsis(header.synopsis);
-        var characters = header.characters;
+        var characters = new List<string>();
+        foreach (var item in header.characters)
+        {
+            characters.Add(item);
+        }
         characters.Add("None");
-        _sceneLoaderController.SetCharacters(header.characters);
+        _sceneLoaderController.SetCharacters(characters);
         _sceneLoaderController.gameObject.SetActive(true);
     }
 
