@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using TheAshBot.Assets.TextAndVoiceGenerationToolkit.AzureSpeech.Core;
@@ -25,7 +26,7 @@ public class Scene
     public string actNum;
     public string sceneNum;
     public string synopsis;
-    public string characters;
+    public List<string> characters;
     public List<Line> scripts = new List<Line>();
     string _filePath;
 
@@ -80,7 +81,7 @@ public class Scene
             line = reader.ReadLine();
             parts = line.Split(':');
             Debug.Assert(parts[0].Trim() ==  "characters");
-            characters = parts[1].Trim();
+            characters = parts[1].Trim().ToLower().Split(",").ToList();
 
             line = reader.ReadLine();
             Debug.Assert(line == "=====");
@@ -155,7 +156,7 @@ public class Scene
 
     }
 
-    Tuple<string, string, string> ParseLine(string line)
+    static public Tuple<string, string, string> ParseLine(string line)
     {
         int colonIndex = line.IndexOf(':');
         if (colonIndex > -1)
@@ -185,7 +186,7 @@ public class Scene
         script.Add("Act: " + actNum);
         script.Add("Scene: " + sceneNum);
         script.Add("synopsis: " + synopsis);
-        script.Add("characters: " + characters);
+        script.Add("characters: " + string.Join(",", characters));
         script.Add("=====");
 
         foreach (var line in scripts)
@@ -252,6 +253,18 @@ public class ScriptReader : MonoBehaviour
     bool _listenMode;
     [SerializeField]
     Slider _progressSlider;
+    [SerializeField]
+    GameObject _displayArea;
+    [SerializeField]
+    GameObject _editArea;
+    [SerializeField]
+    GameObject _confirmEditWindow;
+    [SerializeField]
+    GameObject _confirmAddWindow;
+    [SerializeField]
+    GameObject _confirmDeletionWindow;
+    [SerializeField]
+    GameObject _notifyEditErrorWindow;
     int _currLine;
     int currLine
     {
@@ -313,6 +326,7 @@ public class ScriptReader : MonoBehaviour
         _listenModeButtonText.text = "Listen Mode";
         RestartScene();
         _progressSlider.wholeNumbers = true;
+        ExitEditMode();
     }
 
     void StopPlaying()
@@ -481,6 +495,117 @@ public class ScriptReader : MonoBehaviour
         {
             _lineText.text = $"{line.role} {line.stageDirectionPreLine}: {line.dialogue}";
         }
+    }
+
+    public void StartEditLine()
+    {
+        EnterEditMode();
+        var inputField = _editArea.transform.Find("EditInputField").GetComponent<TMP_InputField>();
+        inputField.gameObject.SetActive(true);
+        var line = PersistentData.Instance.Scene.scripts[currLine];
+        inputField.SetTextWithoutNotify($"{line.role} {line.stageDirectionPreLine}: {line.dialogue}");
+    }
+    public void EndEditLine()
+    {
+        _confirmEditWindow.SetActive(true);
+    }
+    public void ConfirmEndEditLine()
+    {
+        var inputField = _editArea.transform.Find("EditInputField").GetComponent<TMP_InputField>();
+        (var newRole, var newStageDirection, var newDialogue) = Scene.ParseLine(inputField.text.Replace(Environment.NewLine, " "));
+        newRole = newRole.Trim();
+        if (newRole == "" || !_roleNicknames.ContainsKey(newRole.ToLower()))
+        {
+            var realName =  _roleNicknames[newRole.ToLower()];
+            if (!PersistentData.Instance.Scene.characters.Contains(realName))
+            {
+                _confirmEditWindow.SetActive(false);
+                _notifyEditErrorWindow.SetActive(true);
+                return;
+            }
+        }
+        PersistentData.Instance.Scene.scripts[currLine] = new Line{role = newRole, dialogue = newDialogue, stageDirectionPreLine = newStageDirection};
+        SaveScene();
+        ExitEditMode();
+    }
+    public void ExitEditMode()
+    {
+        _confirmEditWindow.SetActive(false);
+        _confirmAddWindow.SetActive(false);
+        _confirmDeletionWindow.SetActive(false);
+        _notifyEditErrorWindow.SetActive(false);
+        _editArea.SetActive(false);
+        _displayArea.SetActive(true);
+        PlaySceneAtLine(currLine);
+    }
+    public void EnterEditMode()
+    {
+        StopPlaying();
+        if (_play)
+        {
+            TogglePlay();
+        }
+        _editArea.SetActive(true);
+        _displayArea.SetActive(false);
+    }
+    public void ExitConfirmEditWindow()
+    {
+        _confirmEditWindow.SetActive(false);
+    }
+
+    public void StartAddLine()
+    {
+        EnterEditMode();
+        var inputField = _editArea.transform.Find("AddInputField").GetComponent<TMP_InputField>();
+        inputField.gameObject.SetActive(true);
+        inputField.SetTextWithoutNotify("");
+    }
+    public void EndAddLine()
+    {
+        _confirmAddWindow.SetActive(true);
+    }
+    public void ConfirmEndAddLine()
+    {
+        var inputField = _editArea.transform.Find("AddInputField").GetComponent<TMP_InputField>();
+        (var newRole, var newStageDirection, var newDialogue) = Scene.ParseLine(inputField.text.Replace(Environment.NewLine, " "));
+        newRole = newRole.Trim();
+        if (newRole == "" || !_roleNicknames.ContainsKey(newRole.ToLower()))
+        {
+            var realName =  _roleNicknames[newRole.ToLower()];
+            if (!PersistentData.Instance.Scene.characters.Contains(realName))
+            {
+                _confirmAddWindow.SetActive(false);
+                _notifyEditErrorWindow.SetActive(true);
+                return;
+            }
+        }
+        PersistentData.Instance.Scene.scripts.Insert(currLine, new Line{role = newRole, dialogue = newDialogue, stageDirectionPreLine = newStageDirection});
+        SaveScene();
+        ExitEditMode();
+    }
+    public void ExitConfirmAddWindow()
+    {
+        _confirmAddWindow.SetActive(false);
+    }
+
+    public void DeleteLine()
+    {
+        _confirmDeletionWindow.SetActive(true);
+    }
+    public void ConfirmDeleteLine()
+    {
+        PersistentData.Instance.Scene.scripts.RemoveAt(currLine);
+        SaveScene();
+        ExitEditMode();
+    }
+    public void ExitConfirmDeleteWindow()
+    {
+        _confirmDeletionWindow.SetActive(false);
+    }
+
+    public void ExitNotifyEditErrorWindow()
+    {
+        _notifyEditErrorWindow.SetActive(false);
     }
 
     public void SaveScene()
