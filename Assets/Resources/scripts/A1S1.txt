@@ -119,8 +119,8 @@ left.)
 Lu Gui (standing in her way): What's the hurry, Sifeng? There's something I
 want to talk over with you.
 Lu Sifeng: What?
-(Lu Gui makes a demanding gesture for money towards Si Feng, repeating it for
-twice.)
+Narrator: Lu Gui makes a demanding gesture for money towards Si Feng, repeating it for
+twice.
 Lu Sifeng (tauntingly): Let me be honest; I have no money!
 (She goes to pick up the bowl of medicine again.)
 Lu Gui (becoming agitated): Now, Sifeng. What's the matter? You're my own
@@ -129,12 +129,12 @@ Lu Sifeng (ridiculing him): Yes, but you can't expect your own daughter to sell
 herself to pay your gambling debts!
 Lu Gui (looking her up and down): Hm—(slowly picking up her hand) this ring of
 yours—(chuckling) didn't Master Ping give you this?
-(Lu Sifeng freezes in place, her expression a mix of defiance and resignation. Lu
-Gu's face breaks into a smug grin, confident in his manipulation.)
+Narrator: Lu Sifeng freezes in place, her expression a mix of defiance and resignation. Lu
+Gu's face breaks into a smug grin, confident in his manipulation.
 Lu Sifeng (with disgust): Don't beat around the bush. Exactly how much do you
 want?
 Lu Gui: Not much. Thirty dollars would do.
-(Lu Sifeng turns and walks away briskly, her movements quick and decisive.)
+Narrator: Lu Sifeng turns and walks away briskly, her movements quick and decisive
 Lu Gui (mortified and angered): Now listen, my girl, you don't really think I'm such
 a fool that I don't know what's going on between you and that young scoundrel?
 Lu Sifeng (agitated): Call yourself a father? That's a fine way to talk to your own
@@ -195,8 +195,8 @@ Lu Dahai (with the confidence of a man convinced of the righteousness of his cau
 the strike, then he must meet with me.
 Lu Gui (hesitantly): Well, in that case let me go and find out first.
 Lu Sifeng: Yes, go on, Dad.
-(Lu Gui disappears into the study with the confident tread of a senior servant with
-years of Lucrative service behind him.)
+Narrator: Lu Gui disappears into the study with the confident tread of a senior servant with
+years of Lucrative service behind him.
 Lu Dahai (watching Lu Gui out of sight and shaking his head): Ugh! He forgets he's
 a man!
 Lu Sifeng: Brother! Don't talk like that. (Pauses and heaves a sigh) After all, he's
@@ -226,7 +226,7 @@ it's you who changed.
 Lu Sifeng: I don't quite get it. You sound — like the younger master.
 Lu Dahai: Are you trying to cuss me? “Young master”! There's no such expression
 in this world!
-(Lu Gui reappears from the study.)
+Narrator: Lu Gui reappears from the study.
 Lu Gui (to Lu Dahai): Well, the guest's left at last, but just as I was going to tell him
 you were here, another one came in. Looks like we'd better go out the back and
 wait.
@@ -242,5 +242,5 @@ and stumbling into places where you shouldn't be. (As he goes toward the center
 door he calls over his shoulder to his daughter.) You stay here, Sifeng. I won't be a
 minute. You hear me?
 Lu Sifeng: All right, you just go ahead.
-(Exit Lu Gui and Lu Dahai.)
+Narrator: Exit Lu Gui and Lu Dahai.
 Lu Sifeng (wearily rubbing her forehead): Oh my gosh

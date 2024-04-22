@@ -2,20 +2,20 @@
 act:   1
 scene: 2
 synopsis: Lu Gui tells Lu Sifeng about Zhou Fanyi and Zhou Ping's affair
-characters:  Lu Sifeng, Zhou Chong (V.O.), Zhou Puyuan (V.O.), Lu Gui
+characters:  Lu Sifeng, Zhou Chong, Zhou Puyuan, Lu Gui
 =====
 
 Narrator: A young man's cheerful voice is heard outside in the garden calling “Sifeng!”.
 Quick footsteps mixed with jumps come closer and closer to the center door.
 
 Lu Sifeng (Slightly alarmed): Oh dear, it's Master Chong!
-(The sound of the door opening.)
+Narrator: The sound of the door opening.
 Zhou Chong (V.O.): Sifeng! Sifeng! Where are you?
-(Lu Sifeng hurriedly hides behind the sofa.)
+Narrator: Lu Sifeng hurriedly hides behind the sofa.
 Zhou Chong (V.O.): Sifeng, are you in there?
-(Zhou Chong comes in. He carries a tennis racket under his left arm and, with
+Narrator: Zhou Chong comes in. He carries a tennis racket under his left arm and, with
 his right hand, he is mopping his perspiring face with a towel. He is dressed in a
-white tennis outfit. Softly he is calling Lu Sifeng.)
+white tennis outfit. Softly he is calling Lu Sifeng.
 Zhou Chong: Sifeng! Sifeng! (looking around) Gee, where is she? (He tiptoes across
 to the door of the dining room, opens it, and speaks in a low voice) Come on out,
 Sifeng. I've got something to tell you, a good news. (He now goes quietly across to
@@ -28,16 +28,13 @@ Zhou Puyuan (V.O. commanding voice): Go away! She's not here..
 Zhou Chong (turns away from the door and makes a face): Well, that's odd.
 (Disappointed, he walks across the room and disappears into the dining room,
 calling Lu Sifeng softly as he goes.)
-Lu Sifeng (now that he has gone, she comes out of her hiding place and heaves a
-sigh of relief ): So he's gone.
+Lu Sifeng (now that he has gone, she comes out of her hiding place and heaves a sigh of relief ): So he's gone.
 (She looks anxiously through the center door into the garden. Lu Gui comes in
 through the center door.)
 Lu Gui (to Lu Sifeng): Who was calling you just now?
 Lu Sifeng: Master Chong.
 Lu Gui: What did he want you for?
 Lu Sifeng: Who knows?
-(Lu Gui's face breaks into a greedy, self-satisfied smile as he expectantly reaches out
-his hands for money)
 Lu Gui: You see, it's like this. When I went down to the servants' quarters just now,
 all those scoundrels I owe money to were there waiting for me and demanded their
 money back on the spot…

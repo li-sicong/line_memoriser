@@ -2,8 +2,7 @@
 act:   2
 scene: 8
 synopsis: Zhou Ping asks Lu Sifeng for forgiveness and wants to see her again.
-characters: Zhou Ping, Lu Sifeng, Zhou Chong (Secondary), Zhou Fanyi
-(Secondary), Mrs. Lu (Secondary)
+characters: Zhou Ping, Lu Sifeng, Zhou Chong, Zhou Fanyi, Mrs. Lu
 =====
 Zhou Ping (Heaving a sigh): Phew!
 (He hurries toward the center door. Just at that moment Zhou Chong comes in
@@ -19,9 +18,9 @@ Zhou Chong: It's just outrageous.
 Zhou Ping: Yes, isn't it?
 Zhou Chong: Where is Father?
 Zhou Ping: In the study.
-(Zhou Chong goes into the study, leaving Zhou Ping pacing up and down. Lu
-Sifeng comes in through the center door, drying her eyes.)
-(Hurrying across to her) I'm sorry, Sifeng. I really had no idea who he was.
+Narrator: Zhou Chong goes into the study, leaving Zhou Ping pacing up and down. Lu
+Sifeng comes in through the center door, drying her eyes.
+Zhou Ping: (Hurrying across to her) I'm sorry, Sifeng. I really had no idea who he was.
 (Lu Sifeng gestures helplessly. Her heart is too full for words.)
 But your brother shouldn't have said such wild things, either.
 Lu Sifeng: No use bringing it up again. It's all wrong. (She makes straight for the

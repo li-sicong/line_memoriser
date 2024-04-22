@@ -2,7 +2,7 @@
 act:   1
 scene: 7
 synopsis: Zhou Puyuan reminisces about his old lover to Zhou Ping
-characters: Zhou Puyuan (Shadow, the curtain flutters once), Zhou Ping, Lu Gui (Secondary) (Shadow)
+characters: Zhou Puyuan, Zhou Ping, Lu Gui
 =====
 Zhou Puyuan: Oh, no! Who's been opening these windows?
 Zhou Ping: Chong and I opened them.
@@ -10,8 +10,7 @@ Zhou Puyuan: Shut them. (Taking off his spectacles and wiping them) I don't want
 the servants running in and out of this room all the time. I'll be resting in here
 shortly and I don't want to be disturbed.
 Zhou Ping: Sure.
-Zhou Puyuan (still wiping his spectacles, and looking all around at the furniture):
-Most of the things in this room were your own mother's favorites. That's why, when
+Zhou Puyuan (still wiping his spectacles, and looking all around at the furniture): Most of the things in this room were your own mother's favorites. That's why, when
 we moved up here from the south, and all the times we've moved house since then,
 I've never been able to abandon any of it. (He puts on his spectacles and clears his
 throat.) I want the furniture in this room kept just the way it was arranged thirty
@@ -43,13 +42,14 @@ truth!
 Zhou Ping: It's all true, Father. (He blushes.)
 Zhou Puyuan: A man approaching thirty should have learned a certain amount of
 self- respect! Do you remember why you were named Ping?
-Zhou Ping: Yes. Zhou Puyuan: Tell me why, then.
+Zhou Ping: Yes.
+Zhou Puyuan: Tell me why, then.
 Zhou Ping: It's because Mother's name was Shiping. She gave me the name Ping
 herself, on her deathbed.
 Zhou Puyuan: Then may I ask you to mend your ways out of respect for your own
 mother?
 Zhou Ping: I will, Father. It was only a momentary lapse.
-(Lu Gui enters from the study.)
+Narrator: Lu Gui enters from the study.
 Lu Gui: Ex—cuse me, sir, but the vis—visitor's— he's been here some time
 now.
 Zhou Puyuan: All right.
@@ -60,8 +60,8 @@ up, and I won't have you giving anybody any excuse for gossip.
 Zhou Ping: No, Father.
 Zhou Puyuan: Come here, somebody! (To himself ) How come all of a sudden I'm
 feeling tired?
-(Zhou Ping takes his father's arm and steers him to a sofa, where he sits down. Lu
-Gui comes in.)
+Narrator: Zhou Ping takes his father's arm and steers him to a sofa, where he sits down. Lu
+Gui comes in.
 Lu Gui: Yes, sir?
 Zhou Puyuan: Show the visitor here.
 Lu Gui: Very good, sir.

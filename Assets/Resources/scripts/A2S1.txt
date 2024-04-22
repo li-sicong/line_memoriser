@@ -2,9 +2,9 @@
 act:   2
 scene: 1
 synopsis: The farewell dialogue between Zhou Ping and Lu Sifeng before parting
-characters:  Lu Sifeng, Zhou Ping, Lu Gui (Secondary)
+characters:  Lu Sifeng, Zhou Ping, Lu Gui
 =====
-(After Lunch. Beneath a dark, overcast sky, the afternoon is even more sultry and
+Narrator: After Lunch. Beneath a dark, overcast sky, the afternoon is even more sultry and
 oppressive than the morning has been. The close, damp air is of the kind that makes
 one lose one's temper on the slightest provocation. Zhou Ping appears from the
 dining room. He is alone. He peers out at the garden; it is silent and deserted. He
@@ -15,7 +15,7 @@ tree-c anopied garden. He gives a peculiar whistle and calls “Sifeng!” sever
 in a low voice. After a short while, there seems to be a distant whistle in response
 coming closer little by little. He then lets out a prolonged “Feng!” A woman's voice
 is heard at the door “Ping, is that you?” At this point Zhou Ping closes the window.
-Lu Sifeng slips into the room.)
+Lu Sifeng slips into the room.
 
 Zhou Ping (turning to watch Lu Sifeng enter through the center door, speaking softly and with warmth): Sifeng! (He takes her hands in his.)
 Lu Sifeng: No, no. (Pushing him away) Don't. (Listening tensely and glancing all
@@ -28,11 +28,6 @@ like this, always so secretive.
 Zhou Ping: Mmm.
 Lu Sifeng: You don't even dare call out my name.
 Zhou Ping: That's why I want to leave this place.
-Lu Sifeng (after thinking for a moment): I'm really sorry for the mistress. Why
-should the master have gotten into such a temper the first time he saw her after he
-came back?
-Zhou Ping: That's Father all over. His word is law, and he'll never take anything
-back once he's said it.
 Lu Sifeng (nervously): I — I'm terribly afraid.
 Zhou Ping: What of ?
 Lu Sifeng: What if the master should find out about us? I'm terrified. You said once
@@ -160,8 +155,8 @@ Lu Sifeng: That'll mean I've changed my mind because there are too many people
 in the house.
 Zhou Ping: All right, as you say. Eleven o'clock, then.
 Lu Sifeng: Yes, eleven.
-(Lu Gui appears through the center door. Seeing Lu Sifeng and Zhou Ping
-together, he stops short and smirks knowingly.)
+Narrator: Lu Gui appears through the center door. Seeing Lu Sifeng and Zhou Ping
+together, he stops short and smirks knowingly.
 Lu Gui: Oh! (To Lu Sifeng) I was just looking for you. (To Zhou Ping) Good
 afternoon, Master Ping.
 Lu Sifeng: What did you want me for?
@@ -169,6 +164,6 @@ Lu Gui: Your mother's arrived.
 Lu Sifeng (her face lighting up with delight): She's here? Where is she?
 Lu Gui: In the porter's lodge. Your brother's just gone down to see her, and they're
 having a chat.
-(Lu Sifeng hurries toward the center door.)
+Narrator: Lu Sifeng hurries toward the center door.
 Zhou Ping: Sifeng, give your mother my best when you see her.
 Lu Sifeng: Thank you. See you later. (She goes out.)

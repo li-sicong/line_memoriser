@@ -430,6 +430,11 @@ public class ScriptReader : MonoBehaviour
         StartCoroutine(DoStartScript(PersistentData.Instance.Scene));
     }
 
+    string ResolveRoleName(string name)
+    {
+        return _roleNicknames[name.Trim().ToLower()];
+    }
+
     IEnumerator DoStartScript(Scene scene)
     {
         Debug.Log($"{currLine} , {endLine}");
@@ -438,12 +443,12 @@ public class ScriptReader : MonoBehaviour
             var line = scene.scripts[currLine];
             var voiceDialogue = ProcessLine(line.dialogue);
             var realRole = ProcessLine(line.role);
-            realRole = _roleNicknames[realRole.ToLower().Trim()];
+            realRole = ResolveRoleName(realRole);
             var voice = _voices[realRole];
             // Debug.Log(role + ": " + line);
 
             // Display line
-            if (!_listenMode && realRole == PersistentData.Instance.SelectedRole.ToLower())
+            if (!_listenMode && realRole == ResolveRoleName(PersistentData.Instance.SelectedRole))
             {
                 _lineText.text = $"{line.role}: (Long hold to reveal)";
             }
@@ -453,7 +458,7 @@ public class ScriptReader : MonoBehaviour
             }
 
             // Voice line
-            if (realRole == PersistentData.Instance.SelectedRole.ToLower())
+            if (realRole == ResolveRoleName(PersistentData.Instance.SelectedRole))
             {
                 if (_listenMode)
                 {
@@ -487,7 +492,7 @@ public class ScriptReader : MonoBehaviour
         var realRole = ProcessLine(line.role);
         realRole = _roleNicknames[realRole.ToLower().Trim()];
         // Display line
-        if (!_listenMode && realRole == PersistentData.Instance.SelectedRole.ToLower())
+        if (!_listenMode && realRole == ResolveRoleName(PersistentData.Instance.SelectedRole))
         {
             _lineText.text = $"{line.role}: (Long hold to reveal)";
         }
