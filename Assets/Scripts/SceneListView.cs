@@ -133,6 +133,8 @@ public class SceneListView : MonoBehaviour
         _selectedScene = header;
         _sceneLoaderController.SetSceneName($"Act {header.actNum}, Scene {header.sceneNum}");
         _sceneLoaderController.SetSynopsis(header.synopsis);
+        var characters = header.characters;
+        characters.Add("None");
         _sceneLoaderController.SetCharacters(header.characters);
         _sceneLoaderController.gameObject.SetActive(true);
     }

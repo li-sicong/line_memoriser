@@ -298,7 +298,7 @@ public class ScriptReader : MonoBehaviour
         {"lu shiping", AzureSpeechEnums.ShortNames.en_AU_FreyaNeural},
         {"lu sifeng", AzureSpeechEnums.ShortNames.en_GB_HollieNeural},
         {"lu dahai", AzureSpeechEnums.ShortNames.en_GB_EthanNeural},
-        {"default", AzureSpeechEnums.ShortNames.en_GB_RyanNeural},
+        {"servant", AzureSpeechEnums.ShortNames.en_GB_RyanNeural},
     };
     static Dictionary<string, string> _roleNicknames = new Dictionary<string, string> 
     {
@@ -308,6 +308,7 @@ public class ScriptReader : MonoBehaviour
         {"voice outside", "zhou ping"}, // A3S5
         {"zhou fanyi", "zhou fanyi"},
         {"zhou chong", "zhou chong"},
+        {"zhou chong's voice", "zhou chong"}, // A1S3
         {"lu gui", "lu gui"},
         {"lu shiping", "lu shiping"},
         {"mrs. lu", "lu shiping"}, // A3S5
@@ -315,6 +316,9 @@ public class ScriptReader : MonoBehaviour
         {"lu sifeng", "lu sifeng"},
         {"lu dahai", "lu dahai"},
         {"lu dahai's voice", "lu dahai"}, // A3S5
+        {"servant", "servant"},
+        {"old servant", "servant"}, // A4S9
+        {"none", "none"}, // A4S9
     };
     // Start is called before the first frame update
     void Start()
@@ -458,7 +462,7 @@ public class ScriptReader : MonoBehaviour
             }
 
             // Voice line
-            if (realRole == ResolveRoleName(PersistentData.Instance.SelectedRole))
+            if (realRole != "none" && realRole == ResolveRoleName(PersistentData.Instance.SelectedRole))
             {
                 if (_listenMode)
                 {
@@ -481,7 +485,6 @@ public class ScriptReader : MonoBehaviour
     {
         var line = PersistentData.Instance.Scene.scripts[currLine];
         var realRole = ProcessLine(line.role);
-        realRole = _roleNicknames[realRole.ToLower().Trim()];
         // Display line
         _lineText.text = $"{line.role} {line.stageDirectionPreLine}: {line.dialogue}";
 
@@ -490,9 +493,9 @@ public class ScriptReader : MonoBehaviour
     {
         var line = PersistentData.Instance.Scene.scripts[currLine];
         var realRole = ProcessLine(line.role);
-        realRole = _roleNicknames[realRole.ToLower().Trim()];
+        realRole = ResolveRoleName(realRole);
         // Display line
-        if (!_listenMode && realRole == ResolveRoleName(PersistentData.Instance.SelectedRole))
+        if (realRole != "none" && !_listenMode && realRole == ResolveRoleName(PersistentData.Instance.SelectedRole))
         {
             _lineText.text = $"{line.role}: (Long hold to reveal)";
         }
