@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Collections.ObjectModel;
 using System.IO;
 using System.Linq;
 using System.Text.RegularExpressions;
@@ -287,6 +288,9 @@ public class ScriptReader : MonoBehaviour
     float _touchDuration;
     Touch _touch;
 
+    // All the lines that belong to the selected role
+    List<int> _roleLines;
+
     static Dictionary<string,AzureSpeechEnums.ShortNames> _voices = new Dictionary<string, AzureSpeechEnums.ShortNames> 
     {
         {"narrator", AzureSpeechEnums.ShortNames.en_GB_SoniaNeural},
@@ -330,7 +334,28 @@ public class ScriptReader : MonoBehaviour
         _listenModeButtonText.text = "Listen Mode";
         RestartScene();
         _progressSlider.wholeNumbers = true;
+        BuildRoleLines();
         ExitEditMode();
+    }
+
+    /// <summary>
+    /// Build the list of lines belonging to the selected role
+    /// </summary>
+    void BuildRoleLines()
+    {
+        _roleLines = new List<int>();
+        var lineInd = 0;
+        foreach (var line in PersistentData.Instance.Scene.scripts)
+        {
+            var realRole = ProcessLine(line.role);
+            realRole = ResolveRoleName(realRole);
+            var selectedRole = ResolveRoleName(PersistentData.Instance.SelectedRole);
+            if (realRole == "none" || selectedRole == realRole)
+            {
+                _roleLines.Add(lineInd);
+            }
+            lineInd++;
+        }
     }
 
     void StopPlaying()
@@ -370,6 +395,51 @@ public class ScriptReader : MonoBehaviour
         return Regex.Replace(line, @"ma'am", "mam", RegexOptions.IgnoreCase);;
     }
 
+    /// <summary>
+    /// Find the nearest next value in vals, starting from currVal.
+    /// If no such value is found (i.e. currVal is larger than all vals),
+    ///     then clip against (return) the largest val in vals
+    /// </summary>
+    /// <param name="currVal"></param>
+    /// <param name="vals">Sorted ascending</param>
+    /// <returns></returns>
+    static int FindNextNearest(int currVal, IEnumerable<int> vals)
+    {
+        /// TODO: binary search?
+        foreach (var v in vals)
+        {
+            if (v > currVal)
+            {
+                return v;
+            }
+        }
+
+        // If not found, clip against the largest in vals
+        return vals.Last();
+    }
+    /// <summary>
+    /// Find the nearest previous value in vals, starting from currVal.
+    /// If no such value is found (i.e. currVal is smaller than all vals),
+    ///     then clip against (return) the smallest val in vals
+    /// </summary>
+    /// <param name="currVal"></param>
+    /// <param name="vals">Sorted ascending</param>
+    /// <returns></returns>
+    static int FindPrevNearest(int currVal, IEnumerable<int> vals)
+    {
+        /// TODO: binary search?
+        foreach (var v in vals.Reverse())
+        {
+            if (v < currVal)
+            {
+                return v;
+            }
+        }
+
+        // If not found, clip against the largest in vals
+        return vals.First();
+    }
+
 
     string ProcessLine(string line)
     {
@@ -398,6 +468,17 @@ public class ScriptReader : MonoBehaviour
         {
             currLine -= 1;
         }
+        PlaySceneAtLine(currLine);
+    }
+
+    public void NextRoleLine()
+    {
+        currLine = FindNextNearest(currLine, _roleLines);
+        PlaySceneAtLine(currLine);
+    }
+    public void PrevRoleLine()
+    {
+        currLine = FindPrevNearest(currLine, _roleLines);
         PlaySceneAtLine(currLine);
     }
     public void RestartScene()
