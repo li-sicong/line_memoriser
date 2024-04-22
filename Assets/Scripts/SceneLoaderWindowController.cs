@@ -9,12 +9,12 @@ public class SceneLoaderWindowController : MonoBehaviour
 {
     TextMeshProUGUI _sceneName;
     TextMeshProUGUI _synopsis;
-    TMP_Dropdown _characterDropdown;
+    TextMeshProUGUI _selectedRole;
     void Awake()
     {
         _sceneName = this.transform.Find("SceneName").gameObject.GetComponent<TextMeshProUGUI>();
         _synopsis = this.transform.Find("Synopsis").gameObject.GetComponent<TextMeshProUGUI>();
-        _characterDropdown = this.transform.Find("CharacterDropdown").GetComponent<TMP_Dropdown>();
+        _selectedRole = this.transform.Find("SelectedRoleLabel").GetComponent<TextMeshProUGUI>();
     }
 
     public void SetSceneName(string name)
@@ -25,16 +25,11 @@ public class SceneLoaderWindowController : MonoBehaviour
     {
         _synopsis.text = synopsis;
     }
-    public void SetCharacters(List<string> characters)
+    public void SetSelectedRole(string role)
     {
-        _characterDropdown.ClearOptions();
-        _characterDropdown.AddOptions(characters);
+        _selectedRole.text = $"Selected role: {role}";
     }
 
-    public string SelectedRole()
-    {
-        return _characterDropdown.options[_characterDropdown.value].text.Trim();
-    }
 
     // Update is called once per frame
     void Update()

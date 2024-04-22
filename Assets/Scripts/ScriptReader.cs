@@ -83,6 +83,7 @@ public class Scene
             parts = line.Split(':');
             Debug.Assert(parts[0].Trim() ==  "characters");
             characters = parts[1].Trim().ToLower().Split(",").ToList();
+            characters = Enumerable.Select(characters, (chr) => chr.Trim() ).ToList();
 
             line = reader.ReadLine();
             Debug.Assert(line == "=====");
@@ -234,6 +235,40 @@ public class Scene
     // }
 }
 
+public static class RoleNameResolver
+{
+    static Dictionary<string, string> _roleNicknames = new Dictionary<string, string> 
+    {
+        {"narrator", "narrator"},
+        {"zhou puyuan", "zhou puyuan"},
+        {"zhou ping", "zhou ping"},
+        {"voice outside", "zhou ping"}, // A3S5
+        {"zhou fanyi", "zhou fanyi"},
+        {"zhou chong", "zhou chong"},
+        {"zhou chong's voice", "zhou chong"}, // A1S3
+        {"lu gui", "lu gui"},
+        {"lu shiping", "lu shiping"},
+        {"mrs. lu", "lu shiping"}, // A3S5
+        {"mrs. lu's voice", "lu shiping"}, // A3S5
+        {"lu sifeng", "lu sifeng"},
+        {"lu dahai", "lu dahai"},
+        {"lu dahai's voice", "lu dahai"}, // A3S5
+        {"servant", "servant"},
+        {"old servant", "servant"}, // A4S9
+        {"none", "none"}, // No role selection, just play script
+    };
+
+    public static string ResolveRoleName(string name)
+    {
+        return _roleNicknames[name.Trim().ToLower()];
+    }
+
+    public static bool ContainName(string name)
+    {
+        return _roleNicknames.ContainsKey(name.ToLower());
+    }
+}
+
 public class ScriptReader : MonoBehaviour
 {
     [SerializeField]
@@ -303,26 +338,6 @@ public class ScriptReader : MonoBehaviour
         {"lu sifeng", AzureSpeechEnums.ShortNames.en_GB_HollieNeural},
         {"lu dahai", AzureSpeechEnums.ShortNames.en_GB_EthanNeural},
         {"servant", AzureSpeechEnums.ShortNames.en_GB_RyanNeural},
-    };
-    static Dictionary<string, string> _roleNicknames = new Dictionary<string, string> 
-    {
-        {"narrator", "narrator"},
-        {"zhou puyuan", "zhou puyuan"},
-        {"zhou ping", "zhou ping"},
-        {"voice outside", "zhou ping"}, // A3S5
-        {"zhou fanyi", "zhou fanyi"},
-        {"zhou chong", "zhou chong"},
-        {"zhou chong's voice", "zhou chong"}, // A1S3
-        {"lu gui", "lu gui"},
-        {"lu shiping", "lu shiping"},
-        {"mrs. lu", "lu shiping"}, // A3S5
-        {"mrs. lu's voice", "lu shiping"}, // A3S5
-        {"lu sifeng", "lu sifeng"},
-        {"lu dahai", "lu dahai"},
-        {"lu dahai's voice", "lu dahai"}, // A3S5
-        {"servant", "servant"},
-        {"old servant", "servant"}, // A4S9
-        {"none", "none"}, // A4S9
     };
     // Start is called before the first frame update
     void Start()
@@ -405,6 +420,10 @@ public class ScriptReader : MonoBehaviour
     /// <returns></returns>
     static int FindNextNearest(int currVal, IEnumerable<int> vals)
     {
+        if (vals.Count() == 0)
+        {
+            return currVal;
+        }
         /// TODO: binary search?
         foreach (var v in vals)
         {
@@ -427,6 +446,10 @@ public class ScriptReader : MonoBehaviour
     /// <returns></returns>
     static int FindPrevNearest(int currVal, IEnumerable<int> vals)
     {
+        if (vals.Count() == 0)
+        {
+            return currVal;
+        }
         /// TODO: binary search?
         foreach (var v in vals.Reverse())
         {
@@ -517,7 +540,7 @@ public class ScriptReader : MonoBehaviour
 
     string ResolveRoleName(string name)
     {
-        return _roleNicknames[name.Trim().ToLower()];
+        return RoleNameResolver.ResolveRoleName(name);
     }
 
     IEnumerator DoStartScript(Scene scene)
@@ -603,9 +626,9 @@ public class ScriptReader : MonoBehaviour
         var inputField = _editArea.transform.Find("EditInputField").GetComponent<TMP_InputField>();
         (var newRole, var newStageDirection, var newDialogue) = Scene.ParseLine(inputField.text.Replace(Environment.NewLine, " "));
         newRole = newRole.Trim();
-        if (newRole == "" || !_roleNicknames.ContainsKey(newRole.ToLower()))
+        if (newRole == "" || !RoleNameResolver.ContainName(newRole))
         {
-            var realName =  _roleNicknames[newRole.ToLower()];
+            var realName =  RoleNameResolver.ResolveRoleName(newRole);
             if (!PersistentData.Instance.Scene.characters.Contains(realName))
             {
                 _confirmEditWindow.SetActive(false);
@@ -658,9 +681,9 @@ public class ScriptReader : MonoBehaviour
         var inputField = _editArea.transform.Find("AddInputField").GetComponent<TMP_InputField>();
         (var newRole, var newStageDirection, var newDialogue) = Scene.ParseLine(inputField.text.Replace(Environment.NewLine, " "));
         newRole = newRole.Trim();
-        if (newRole == "" || !_roleNicknames.ContainsKey(newRole.ToLower()))
+        if (newRole == "" || !RoleNameResolver.ContainName(newRole))
         {
-            var realName =  _roleNicknames[newRole.ToLower()];
+            var realName =  RoleNameResolver.ResolveRoleName(newRole);
             if (!PersistentData.Instance.Scene.characters.Contains(realName))
             {
                 _confirmAddWindow.SetActive(false);

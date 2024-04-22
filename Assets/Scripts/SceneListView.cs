@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.IO;
@@ -77,6 +78,7 @@ public class SceneHeader
             parts = line.Split(':');
             Debug.Assert(parts[0].Trim() ==  "characters");
             characters = parts[1].Trim().Split(",").ToList();
+            characters = Enumerable.Select(characters, (character) => RoleNameResolver.ResolveRoleName(character) ).ToList();
 
             line = reader.ReadLine();
             Debug.Assert(line == "=====");
@@ -94,8 +96,18 @@ public class SceneListView : MonoBehaviour
     Transform sceneListContent;
     [SerializeField]
     SceneLoaderWindowController _sceneLoaderController;
+    [SerializeField]
+    TMP_Dropdown _roleDropdown;
 
     SceneHeader _selectedScene;
+    struct SceneOverviewInfo
+    {
+        public GameObject sceneItem;
+        public HashSet<string> characters;
+    }
+    List<SceneOverviewInfo> _sceneOverviewInfos;
+
+
     // Start is called before the first frame update
     void Start()
     {
@@ -104,6 +116,8 @@ public class SceneListView : MonoBehaviour
         // string[] files = Directory.GetFiles(scriptFolderPath);
 
         // Load all TextAssets from the specified path
+        _sceneOverviewInfos = new List<SceneOverviewInfo>();
+        var allRoles = new HashSet<string>();
         TextAsset[] textFiles = Resources.LoadAll<TextAsset>("scripts");
         foreach (var file in textFiles)
         {
@@ -112,10 +126,30 @@ public class SceneListView : MonoBehaviour
             header.Parse(file);
             GameObject item = Instantiate(sceneItemPrefab);
             item.GetComponentInChildren<TextMeshProUGUI>().text = $"A{header.actNum}S{header.sceneNum}";
+            var characters = new HashSet<string>(header.characters);
+            _sceneOverviewInfos.Add(new SceneOverviewInfo { characters = characters, sceneItem = item });
+            allRoles.AddRange(characters);
             // item.GetComponentInChildren<SceneLoader>().header = header;
             item.GetComponentInChildren<Button>().onClick.AddListener(() => SelectScene(header)); 
             item.transform.SetParent(sceneListContent, false);
         }
+        // var roleOptions = new List<string>{
+        //     "None",
+        //     "Zhou Puyuan",
+        //     "Zhou Fanyi",
+        //     "Zhou Ping",
+        //     "Zhou Chong",
+        //     "Lu Gui",
+        //     "Lu Shiping",
+        //     "Lu Dahai",
+        //     "Lu Sifeng",
+        //     "Servant",
+        // };
+        var roleOptions = allRoles.ToList();
+        roleOptions.Insert(0, "None");
+        
+        _roleDropdown.ClearOptions();
+        _roleDropdown.AddOptions(roleOptions);
         BackToSceneList();
     }
 
@@ -134,14 +168,52 @@ public class SceneListView : MonoBehaviour
         _selectedScene = header;
         _sceneLoaderController.SetSceneName($"Act {header.actNum}, Scene {header.sceneNum}");
         _sceneLoaderController.SetSynopsis(header.synopsis);
-        var characters = new List<string>();
-        foreach (var item in header.characters)
+        if (PersistentData.Instance.SelectedRole == null || PersistentData.Instance.SelectedRole == "")
         {
-            characters.Add(item);
+            PersistentData.Instance.SelectedRole = "None";
         }
-        characters.Add("None");
-        _sceneLoaderController.SetCharacters(characters);
+        _sceneLoaderController.SetSelectedRole(PersistentData.Instance.SelectedRole);
         _sceneLoaderController.gameObject.SetActive(true);
+    }
+
+    static Tuple<List<SceneOverviewInfo>, List<SceneOverviewInfo>> FindScenesThatContainRole(string role, List<SceneOverviewInfo> scenes)
+    {
+        if (role == "None")
+        {
+            return Tuple.Create(scenes, new List<SceneOverviewInfo>()); 
+        }
+        role = RoleNameResolver.ResolveRoleName(role);
+        var scenesWithRole = new List<SceneOverviewInfo>();
+        var scenesWithoutRole = new List<SceneOverviewInfo>();
+        foreach (var scene in scenes)
+        {
+            if (scene.characters.Contains(role))
+            {
+                scenesWithRole.Add(scene);
+            }
+            else
+            {
+                scenesWithoutRole.Add(scene);
+            }
+        }
+
+        return Tuple.Create(scenesWithRole, scenesWithoutRole);
+    }
+
+    public void SelectRole(int optionInd)
+    {
+        PersistentData.Instance.SelectedRole = _roleDropdown.options[optionInd].text.Trim();
+        
+        // Update the scene list based on the selected role
+        (var scenesWithRole, var scenesWithoutRole) = FindScenesThatContainRole(PersistentData.Instance.SelectedRole, _sceneOverviewInfos);
+        foreach (var scene in scenesWithRole)
+        {
+            scene.sceneItem.GetComponentInChildren<Button>().interactable = true; 
+        }
+        foreach (var scene in scenesWithoutRole)
+        {
+            scene.sceneItem.GetComponentInChildren<Button>().interactable = false; 
+        }
     }
 
     public void LoadScene()
@@ -163,7 +235,6 @@ public class SceneListView : MonoBehaviour
         }
 
         PersistentData.Instance.Scene = scene;
-        PersistentData.Instance.SelectedRole = _sceneLoaderController.SelectedRole();
         SceneManager.LoadScene("Main");
     }
 
