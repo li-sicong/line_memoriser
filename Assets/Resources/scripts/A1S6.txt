@@ -4,8 +4,8 @@ scene: 6
 synopsis: Zhou Puyuan forces Zhou Fanyi to take medicine, intimidating the entire Zhou's family
 Character: Zhou Ping, Zhou Chong, Zhou Fanyi, Zhou Puyuan, Lu Sifeng, Lu Gui
 =====
-(The door of the study opens halfway, revealing Zhou Puyuan, speaking on his way
-in.)
+Narrator: The door of the study opens halfway, revealing Zhou Puyuan, speaking on his way
+in.
 Zhou Puyuan (V.O. voice from inside): Well, I think that's the way we'll do it. No
 problem. Right, well, goodbye . . . You know your way out?
 (The door opens wide and Zhou Puyuan enters. Right now he seems in high spirits.
@@ -65,7 +65,7 @@ and I'm really keen on getting away from the city and having a spell in the inte
 Zhou Puyuan: Now let me think. . . . Yes, you may as well leave tomorrow if you
 want to. I'll send you a wire when you get there and let you know exactly what
 your job will be.
-(Lu Sifeng comes in from the dining room with a bowl of Pu'er tea.)
+Narrator: Lu Sifeng comes in from the dining room with a bowl of Pu'er tea.
 Zhou Chong (hesitantly): Father.
 Zhou Puyuan (sensing fresh trouble from this quarter): What is it now?
 Zhou Chong: There's something really important I want to discuss with you.
@@ -75,12 +75,12 @@ someone.
 Zhou Puyuan: Eh?
 Zhou Chong (screwing up his courage): I want to give a portion of my school
 allowance to—
-(Lu Sifeng places the tea in front of Zhou Puyuan.)
+Narrator: Lu Sifeng places the tea in front of Zhou Puyuan.
 Zhou Puyuan: Sifeng — (to Zhou Chong) just a minute— (to Lu Sifeng again) what
 about the medicine I told you to get ready for the mistress?
 Lu Sifeng: It's done, sir.
 Zhou Puyuan: Then why isn't it here?
-(Lu Sifeng looks at Zhou Fanyi but says nothing.)
+Narrator: Lu Sifeng looks at Zhou Fanyi but says nothing.
 Zhou Fanyi (sensing something ominous in the air): She got it for me just a short
 while ago, but I didn't take it.
 Zhou Puyuan: Why not? (Pauses, then turns to Lu Sifeng) Where is it now?
@@ -91,7 +91,7 @@ Lu Sifeng: There's still a little left in the jar.
 Zhou Puyuan (slowly and in a low voice): Go and get it.
 Zhou Fanyi (protesting): I won't touch it— it's too bitter.
 Zhou Puyuan (to Lu Sifeng, raising his voice): Go on.
-(Lu Sifeng walks across to the left and pours the medicine into a small bowl.)
+Narrator: Lu Sifeng walks across to the left and pours the medicine into a small bowl.
 Zhou Chong: But, Father! If Mom doesn't want it, there's no need to force her to
 take it.
 Zhou Puyuan: Neither you nor your mother knows what's wrong with either of you.
@@ -107,21 +107,18 @@ Zhou Fanyi (her voice trembling): But I don't want it.
 Zhou Puyuan: Chong, hand your mother the medicine.
 Zhou Chong (protesting): Now, Father!
 Zhou Puyuan (glaring): Go on!
-(Zhou Chong reLuctantly takes the medicine across to Zhou Fanyi.)
+Narrator: Zhou Chong reLuctantly takes the medicine across to Zhou Fanyi.
 Zhou Puyuan: Now say, “Take it, Mother.”
-Zhou Chong (holding the medicine bowl with trembling hands, then turning around,
-loudly): Father, you're taking it too far!
+Zhou Chong (holding the medicine bowl with trembling hands, then turning around, loudly): Father, you're taking it too far!
 Zhou Puyuan (yelling): Say it!
-Zhou Ping (going across with bent head to Zhou Chong and speaking in an
-undertone): You'd better do as Father says. You know what he's like.
+Zhou Ping (going across with bent head to Zhou Chong and speaking in an undertone): You'd better do as Father says. You know what he's like.
 Zhou Chong (helplessly, to his mother, with tears in his eyes): Please take it, Mom,
 if only for my sake. Father won't let up until you do.
 Zhou Fanyi (pleading): Can't I take it in the evening?
 Zhou Puyuan (with icy severity): Fanyi, as a mother, you've got to be always
 thinking of the children. Even if you don't care about your own health, you
 should at least set the children an example of obedience.
-Zhou Fanyi (looking from Zhou Puyuan to Zhou Ping, then picking up the bowl, in
-tears, and putting it down again): No! I can't!
+Zhou Fanyi (looking from Zhou Puyuan to Zhou Ping, then picking up the bowl, in tears, and putting it down again): No! I can't!
 Zhou Puyuan: Ping, ask your mother to take it.
 Zhou Ping: But Father, I —
 Zhou Puyuan: Go on! Down on your knees and beg her!
@@ -129,7 +126,7 @@ Zhou Ping (going across to Zhou Fanyi, then looking appealingly toward Zhou Puyu
 Zhou Puyuan (shouting): Down on your knees! (Zhou Ping looks dumbly at Zhou
 Fanyi, who is in tears, while Zhou Chong is trembling all over.) Down on your
 knees, I say!
-(Zhou Ping is about to kneel down, when—)
+Narrator: Zhou Ping is about to kneel down, when—
 Zhou Fanyi (hurriedly, her eyes on Zhou Ping): All right! I'll take it now. (She takes
 a couple of sips, but immediately the tears stream down her cheeks again. Then,
 with a glance at her harsh-eyed husband and the distressed Zhou Ping, she
@@ -166,8 +163,8 @@ Father?
 Zhou Puyuan: No. Off you go. (Zhou Chong goes out into the dining room.)
 (Turning and finding Lu Sifeng still there) Sifeng, I think I've told you that the
 servants are not supposed to hang around in this room when they're not wanted.
-Lu Sifeng: Yes, sir. (She also goes out through the dining-room door.
-(Lu Gui enters from the study.)
+Lu Sifeng: Yes, sir. (She also goes out through the dining-room door).
+Narrator: Lu Gui enters from the study.
 Lu Gui (begins to stutter at the sight of his master): Ss—Sss—Sir, a—a gentleman
 to see you.
 Zhou Puyuan: Oh, show him into the big drawing room.

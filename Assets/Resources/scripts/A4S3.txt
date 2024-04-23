@@ -2,7 +2,7 @@
 act:   4
 scene: 3
 synopsis: Zhou Ping torturing Zhou Fanyi
-characters:  Zhou Ping, Lu Gui, Zhou Fanyi
+characters:  Zhou Ping, Zhou Fanyi
 =====
 Zhou Fanyi (as soon as Zhou Puyuan is gone, despondently): So you've really made
 up your mind to go, then.

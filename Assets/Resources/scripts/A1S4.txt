@@ -4,7 +4,7 @@ scene: 4
 synopsis: Zhou Chong confesses his love towards Lu Sifeng in front of Zhou Fanyi
 Character: Zhou Chong, Zhou Fanyi, Lu Sifeng
 =====
-(Zhou Chong comes in through the center door, in a white jacket.)
+Narrator: Zhou Chong comes in through the center door, in a white jacket.
 Zhou Chong (seeing only Lu Sifeng): Ah, here you are, Sifeng. I've been looking
 for you all morning. (Noticing Zhou Fanyi)
 Zhou Fanyi (nodding): Chong.
@@ -13,8 +13,8 @@ times in the past few days, but your door's always locked.
 Zhou Fanyi: I wanted to be left alone. How do you think I look? (divert Lu Sifeng
 away)— Sifeng, why don't you get Master Chong a bottle of soda? Look, your face
 is red all over!
-(Lu Sifeng goes into the dining room. She brews tea while stealthily listening to
-their conversation.)
+Narrator: Lu Sifeng goes into the dining room. She brews tea while stealthily listening to
+their conversation.
 Zhou Chong (delighted): Let me have a look at you. Well, from what I can see,
 you're perfectly all right— nothing wrong with you at all. Why should they always
 say you're sick? You've shut yourself away in your room and Father's been home

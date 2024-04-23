@@ -253,6 +253,7 @@ public static class RoleNameResolver
         {"mrs. lu", "lu shiping"}, // A3S5
         {"mrs. lu's voice", "lu shiping"}, // A3S5
         {"lu sifeng", "lu sifeng"},
+        {"lu sifeng's voice", "lu sifeng"}, // A4S6
         {"lu dahai", "lu dahai"},
         {"lu dahai's voice", "lu dahai"}, // A3S5
         {"servant", "servant"},
