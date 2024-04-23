@@ -244,9 +244,11 @@ public static class RoleNameResolver
         {"zhou ping", "zhou ping"},
         {"voice outside", "zhou ping"}, // A3S5
         {"zhou fanyi", "zhou fanyi"},
+        {"zhou fanyi's voice", "zhou fanyi"}, // A2S4
         {"zhou chong", "zhou chong"},
         {"zhou chong's voice", "zhou chong"}, // A1S3
         {"lu gui", "lu gui"},
+        {"lu gui's voice", "lu gui"}, // A3S4
         {"lu shiping", "lu shiping"},
         {"mrs. lu", "lu shiping"}, // A3S5
         {"mrs. lu's voice", "lu shiping"}, // A3S5

@@ -53,7 +53,7 @@ Apricot Blossom Lane, did you say?
 Lu Sifeng: Yes. Thank you, ma'am.
 Mrs. Lu's voice (V.O.): Sifeng! Sifeng!
 Lu Sifeng: Yes, Mom? I'm in here.
-(Mrs. Lu comes in through the center door.)
+Narrator: Mrs. Lu comes in through the center door.
 Mrs. Lu: Come on, Sifeng, pack up your things and let's go. It's going to
 pour.
 (There is the noise of wind, and distant thunder approaching.)
@@ -62,5 +62,5 @@ Mrs. Lu (to Zhou Fanyi): I'll have to say goodbye to you now, ma'am. (To her
 daughter) Thank your mistress for everything, Sifeng.
 Lu Sifeng (dropping a curtsy to Zhou Fanyi): Thank you, ma'am! (She gazes
 tearfully at Zhou Ping, who slowly turns his head away.)
-(Mrs. Lu and Lu Sifeng go out through the center door. The sounds of wind and
-thunder grow louder.)
+Narrator: Mrs. Lu and Lu Sifeng go out through the center door. The sounds of wind and
+thunder grow louder.

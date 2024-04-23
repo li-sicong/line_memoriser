@@ -1,7 +1,7 @@
 =====
 act:   1
 scene: 6
-synopsis: Zhou Pu Yuan forces Zhou Fanyi to take medicine, intimidating the entire Zhou's family
+synopsis: Zhou Puyuan forces Zhou Fanyi to take medicine, intimidating the entire Zhou's family
 Character: Zhou Ping, Zhou Chong, Zhou Fanyi, Zhou Puyuan, Lu Sifeng, Lu Gui
 =====
 (The door of the study opens halfway, revealing Zhou Puyuan, speaking on his way

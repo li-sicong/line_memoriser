@@ -2,7 +2,7 @@
 act:   3
 scene: 5
 synopsis: Zhou Ping meets Lu Sifeng in secret while Zhou Fanyi spies outside
-characters:  Lu Sifeng, Zhou Ping, Zhou Fanyi, Lu Gui
+characters:  Lu Sifeng, Zhou Ping, Lu Gui
 =====
 Narrator: Lu Sifeng closes the door on the right. In the next room Lu Gui is singing his song
 again “Flowers blossom, flowers die . . .” She goes over to the round table and
@@ -85,8 +85,8 @@ Lu Sifeng (pleading): Please don't pester me anymore. All day you've been making
 trouble for us. Don't you think you've done enough?
 voice outside (sincerely): I know I did wrong. But I now want to see you— I must.
 Lu Sifeng (straining to hold the window shut): No— no—go away!
-(Zhou Ping finally succeeds in forcing his way into the room. He is covered with
-mud and his face is bloody.)
+Narrator: Zhou Ping finally succeeds in forcing his way into the room. He is covered with
+mud and his face is bloody.
 Zhou Ping: You see? I've gotten in after all.
 Lu Sifeng (recoiling from him): You're drunk again!
 Zhou Ping: No. (Pitifully) Sifeng, why did you try to avoid me? You weren't like that
@@ -97,7 +97,7 @@ Zhou Ping (feeling his face with his hand, which comes away covered in blood): T
 Sifeng.)
 Lu Sifeng: You must go! Please, please —
 Zhou Ping (with a strange laugh): No. I want to have a good look at you first. (He
-grabs hold of her hand.
+grabs hold of her hand.)
 (There is a peal of thunder.)
 Lu Sifeng (shrinking away from him): Don't. Listen! Thunder, thunder! Shut the
 window for me.
