@@ -150,6 +150,10 @@ public class SceneListView : MonoBehaviour
         
         _roleDropdown.ClearOptions();
         _roleDropdown.AddOptions(roleOptions);
+        if (PersistentData.Instance.SelectedRole != "")
+        {
+            _roleDropdown.value = _roleDropdown.options.FindIndex((i) => i.text.Equals(PersistentData.Instance.SelectedRole));
+        }
         BackToSceneList();
     }
 
